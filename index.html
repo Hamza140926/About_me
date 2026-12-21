@@ -45,6 +45,7 @@
   </script>
   <script src="script.js" defer></script>
   <script src="print.js" defer></script>
+  <script src="scope.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -99,10 +100,12 @@
             <defs><pattern id="scope-grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 38V0H38"/></pattern></defs>
             <rect width="760" height="410" fill="url(#scope-grid)"/>
             <path class="scope-axis" d="M0 205H760M380 0V410"/>
-            <path id="scope-pattern" class="scope-wave" pathLength="100" d="M0 235H93V172H138V245H188L213 214H254L278 365L307 73L331 279L359 184L397 235H451V112H514V282H567V235H760"/>
-            <use href="#scope-pattern" class="signal scope-pulse"/><use href="#scope-pattern" class="signal probe-signal"/>
-            <circle cx="307" cy="73" r="5"/><circle cx="514" cy="282" r="5"/>
+            <g class="scope-preview">
+              <path class="scope-wave" d="M0 235H93V172H138V245H188L213 214H254L278 365L307 73L331 279L359 184L397 235H451V112H514V282H567V235H760"/>
+              <circle cx="307" cy="73" r="5"/><circle cx="514" cy="282" r="5"/>
+            </g>
           </svg>
+          <canvas class="scope-canvas" hidden></canvas>
           <figcaption>ZEUS / OSCILLOSCOPE STUDY</figcaption>
         </figure>
         <div class="hero-copy">

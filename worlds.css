@@ -108,7 +108,8 @@
 .scope svg { width: 100%; height: 100%; stroke: var(--trace); }
 .scope-axis { stroke-dasharray: 4 7; stroke: var(--accent-line); opacity: .55; }
 .scope-wave { stroke: var(--accent-line); stroke-width: 1.7; }
-.scope-pulse { stroke: var(--accent); stroke-width: 2.7; }
+.scope-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.scope.is-live .scope-preview { display: none; }
 .scope circle { fill: var(--accent-deep); stroke: var(--accent); }
 .scope figcaption { position: absolute; inset: auto .75rem .7rem auto; color: var(--muted); font: .64rem/1 var(--mono); letter-spacing: .08em; }
 .engineer-index { align-self: end; padding: .35rem .8rem; border: 1px solid var(--accent-line); background: var(--inset); box-shadow: .32rem .32rem 0 var(--accent-deep); }
