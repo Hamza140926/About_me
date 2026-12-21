@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://about-me-alpha-cyan.vercel.app/sitemap.xml

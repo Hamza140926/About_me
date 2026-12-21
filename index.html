@@ -1,508 +1,571 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hamza Slimani — ZEUS | IoT &amp; Embedded Systems Engineer</title>
-<meta name="description" content="Hamza Slimani (ZEUS) — IoT & Embedded Systems Engineering student building AI, robotics, and software systems.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0f0c">
+  <title>ZEUS | Two Worlds, One Brain · Hamza Slimani</title>
+  <meta name="description" content="Two worlds by Hamza Slimani (ZEUS), a Computer Engineering student at ESPRIT. Explore embedded systems and IoT builds, academic AI research, design and interactive experiments.">
+  <link rel="canonical" href="https://about-me-alpha-cyan.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZEUS Portfolio">
+  <meta property="og:url" content="https://about-me-alpha-cyan.vercel.app/">
+  <meta property="og:title" content="ZEUS | Two Worlds, One Brain · Hamza Slimani">
+  <meta property="og:description" content="An engineering workbench and a creative studio by Hamza Slimani. Embedded systems, IoT, academic AI and procedural art experiments.">
+  <meta property="og:image" content="https://about-me-alpha-cyan.vercel.app/zeus-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZEUS portfolio cover for Hamza Slimani, Computer Engineering student">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZEUS | Two Worlds, One Brain · Hamza Slimani">
+  <meta name="twitter:description" content="An engineering workbench and a creative studio by Hamza Slimani. Embedded systems, IoT, academic AI and procedural art experiments.">
+  <meta name="twitter:image" content="https://about-me-alpha-cyan.vercel.app/zeus-social.png">
+  <meta name="twitter:image:alt" content="ZEUS portfolio cover for Hamza Slimani, Computer Engineering student">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="worlds.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hamza Slimani",
+    "alternateName": "ZEUS",
+    "url": "https://about-me-alpha-cyan.vercel.app/",
+    "jobTitle": "Computer Engineering Student",
+    "description": "Fourth-year Computer Engineering student at ESPRIT specializing in IoT and Embedded Systems.",
+    "affiliation": { "@type": "EducationalOrganization", "name": "ESPRIT" },
+    "knowsAbout": ["Embedded systems", "Internet of Things", "Embedded Linux", "Mechanical prototyping", "Machine learning"],
+    "sameAs": [
+      "https://github.com/Hamza140926",
+      "https://www.linkedin.com/in/hamza-slimani-iot"
+    ]
+  }
+  </script>
+  <script src="script.js" defer></script>
+  <script src="print.js" defer></script>
 </head>
 <body>
-
-<!-- top scroll progress rail -->
-<div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scroll-rail-fill"></div></div>
-
-<!-- custom cursor (desktop only, disables itself on touch) -->
-<div class="cursor" id="cursor" aria-hidden="true">
-  <div class="cursor-ring"></div>
-  <div class="cursor-dot"></div>
-  <div class="cursor-hud mono"><span id="cursor-hud-text">READY</span></div>
-</div>
-
-<!-- ambient background layer -->
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-noise" aria-hidden="true"></div>
-<div class="bg-scan" aria-hidden="true"></div>
-<svg class="bg-circuit-ambient" aria-hidden="true" viewBox="0 0 400 2400" preserveAspectRatio="xMidYMid slice">
-  <g class="amb-lines">
-    <path d="M0 60 H140 V220 H60 V420 H260 V180 H400" />
-    <path d="M0 340 H220 V560 H100 V760 H340 V620 H400" />
-    <path d="M0 900 H160 V1100 H320 V960 H400" />
-    <path d="M0 1240 H260 V1420 H80 V1640 H360" />
-    <path d="M0 1780 H180 V1980 H60 V2160 H300 V2040 H400" />
-    <path d="M0 2220 H220 V2400" />
-  </g>
-</svg>
-<div class="bg-particles" id="bg-particles" aria-hidden="true"></div>
-
-<!-- ============ NAV ============ -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="#top" class="nav-brand">
-      <span class="nav-prompt">hamza@zeus</span><span class="nav-tilde">:~$</span>
-    </a>
-    <div class="nav-links">
-      <a href="#projects">projects</a>
-      <a href="#skills">skills</a>
-      <a href="#lab">create_mode</a>
-      <a href="#connect">connect</a>
-    </div>
-    <div class="nav-status">
-      <span class="dot dot--live" aria-hidden="true"></span>
-      <span class="nav-uptime" id="uptime">UPTIME 00:00:00</span>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-rail" aria-hidden="true"><span id="scroll-progress"></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-hud">READY</span></div>
+  <div class="world-wipe" id="world-wipe" aria-hidden="true" hidden>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <p id="wipe-label"></p>
   </div>
-</nav>
-
-<!-- ============ HERO ============ -->
-<header class="hero" id="top">
-  <div class="hero-circuit" aria-hidden="true">
-    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
-      <g class="circuit-lines">
-        <path class="trace" d="M0 120 H260 V260 H520 V80 H900 V320 H1200" />
-        <path class="trace trace--b" d="M0 420 H160 V560 H460 V680 H820 V500 H1200" />
-        <path class="trace trace--c" d="M60 0 V180 H340 V400 H620 V180 H860 V0" />
-        <path class="trace trace--d" d="M1200 640 H980 V760 H700 V620 H400 V760" />
-        <path class="trace trace--e" d="M0 700 H240 V560 H60" />
-      </g>
-      <g class="circuit-nodes">
-        <circle cx="260" cy="120" r="5" />
-        <circle cx="520" cy="260" r="5" />
-        <circle cx="900" cy="80" r="5" />
-        <circle cx="160" cy="420" r="5" />
-        <circle cx="460" cy="560" r="5" />
-        <circle cx="820" cy="680" r="5" />
-        <circle cx="340" cy="0" r="5" />
-        <circle cx="620" cy="400" r="5" />
-        <circle cx="860" cy="180" r="5" />
-        <circle cx="980" cy="640" r="5" />
-        <circle cx="700" cy="760" r="5" />
-        <circle cx="400" cy="620" r="5" />
-      </g>
+  <div class="ambient" aria-hidden="true">
+    <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path id="ambient-west" pathLength="100" d="M0 106H74L162 194V297L86 373V516L150 580V800"/>
+      <path id="ambient-east" pathLength="100" d="M800 75H714L642 147V255L747 360V529L660 616V737H800"/>
+      <use href="#ambient-west" class="signal"/><use href="#ambient-east" class="signal"/>
     </svg>
+    <div class="particle-field" id="particles"></div>
+    <div class="page-scan"></div>
   </div>
 
-  <div class="hero-inner">
-    <div class="hero-terminal" id="boot-terminal">
-      <div class="term-bar">
-        <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-        <span class="term-title">zeus@boot — 80x12</span>
-      </div>
-      <div class="term-body" id="term-body"></div>
-    </div>
-
-    <div class="hero-title-block">
-      <p class="eyebrow mono">// ENGINEER.PROFILE</p>
-      <h1 class="hero-name flicker-in">
-        Hamza<br><span class="hero-name-alt">Slimani</span>
-      </h1>
-      <div class="hero-badge">
-        <svg class="badge-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
-        <span class="glitch" data-text="ZEUS" id="zeus-glitch">ZEUS</span>
-      </div>
-      <p class="hero-role mono">IoT &amp; Embedded Systems Engineering Student</p>
-      <p class="hero-desc">Building software, AI systems, and connected devices — then figuring out why they don't work, and why they suddenly do.</p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn--primary" data-magnetic>View Projects</a>
-        <a href="#connect" class="btn btn--ghost" data-magnetic>Get In Touch</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <button class="brand brand-trigger" type="button" id="zeus-trigger" aria-label="ZEUS signal" hidden><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M17 4 7 18h8l-1 10 11-15h-9z"/></svg><span class="glitch-mark" data-text="ZEUS">ZEUS</span></button>
+      <noscript><a class="brand" href="#engineer">ZEUS</a></noscript>
+      <nav class="world-switch" aria-label="Choose a world">
+        <a href="#engineer" data-world-link="engineer"><span aria-hidden="true">01</span> Engineer</a>
+        <a href="#create" data-world-link="create"><span aria-hidden="true">02</span> Create</a>
+      </nav>
+      <div class="nav-controls">
+        <button class="motion-control" id="motion-toggle" type="button" aria-label="Motion effects" aria-pressed="false" hidden>
+          <span aria-hidden="true">FX <b id="motion-indicator">ON</b></span>
+        </button>
+        <a class="header-contact" href="#connect">Contact <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-  </div>
+  </header>
 
-  <a href="#about" class="scroll-cue mono" aria-label="Scroll down">
-    <span>scroll</span>
-    <span class="scroll-line"></span>
-  </a>
-</header>
-
-<main>
-
-<!-- ============ ABOUT ============ -->
-<section class="section about" id="about">
-  <div class="container">
-    <p class="eyebrow mono reveal">$ whoami</p>
-    <p class="about-text reveal">
-      I'm an engineering student who can't leave a problem alone once I've noticed it —
-      I have to at least <em>try</em> to build something that fixes it. That habit turns small ideas
-      into full projects: web platforms, computer vision pipelines, robots, networks.
-      It also means late debugging sessions, dead ends, and learning mostly by breaking things first.
-    </p>
-    <div class="tag-row reveal">
-      <span class="chip">Curiosity</span>
-      <span class="chip">Creativity</span>
-      <span class="chip">Engineering mindset</span>
-      <span class="chip">Problem solving</span>
-      <span class="chip">Experimentation</span>
-      <span class="chip">Passion for tech</span>
-    </div>
-    <p class="about-quip mono reveal">// Debugging since forever. Coffee.exe running.</p>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
-<section class="section projects" id="projects">
-  <div class="container">
-    <p class="eyebrow mono reveal">$ ls ~/projects --featured</p>
-    <h2 class="section-title reveal">Things I've built</h2>
-
-    <div class="project-grid project-grid--featured">
-
-      <article class="pcb-card pcb-card--lg reveal">
-        <div class="pcb-card-head">
-          <span class="pcb-id mono">MOD-01</span>
-          <span class="led" aria-hidden="true"></span>
-        </div>
-        <p class="pcb-cat mono">AI + Web Platform</p>
-        <h3 class="pcb-title">ScanToSee</h3>
-        <p class="pcb-desc">
-          A digital menu platform for restaurants and cafés — scan a QR code, browse the menu
-          instantly, no app needed. Businesses get a dashboard to build and edit their own menus,
-          in multiple languages, without touching code. What started as "replace paper menus with
-          a QR code" grew into a full ecosystem.
-        </p>
-        <div class="pcb-sub">
-          <p class="pcb-sub-label mono">↳ handwritten menu scanner (CV pipeline)</p>
-          <p class="pcb-sub-text">Image capture → preprocessing → handwriting recognition → text
-          extraction → structured menu data. Explored OCR, PyTorch, TensorFlow, dataset generation,
-          handwriting synthesis. Human handwriting is complicated — especially when everyone writes
-          like they invented their own alphabet.</p>
-        </div>
-        <div class="pcb-tech mono">
-          <span>Symfony</span><span>PHP</span><span>MySQL</span><span>Python</span><span>Computer Vision</span><span>Machine Learning</span>
-        </div>
-        <p class="pcb-date mono">Completed August 2026</p>
-      </article>
-
-      <article class="pcb-card pcb-card--lg reveal">
-        <div class="pcb-card-head">
-          <span class="pcb-id mono">MOD-02</span>
-          <span class="led" aria-hidden="true"></span>
-        </div>
-        <p class="pcb-cat mono">Agritech Platform · Web + Desktop</p>
-        <h3 class="pcb-title">FIRMA</h3>
-        <p class="pcb-desc">
-          Agricultural management platform, delivered as both a Symfony web app and a JavaFX
-          desktop app. Five modules: Marketplace, Events, Technicians, Forum, and User Management.
-          Role-based authentication for Admin and Client accounts. Marketplace includes product
-          CRUD and Stripe payment integration.
-        </p>
-        <ul class="pcb-list">
-          <li>AI-based diagnostic module for crop/equipment issues</li>
-          <li>PDF report generation</li>
-          <li>Geolocation-based technician discovery</li>
-          <li>RESTful architecture with Doctrine ORM</li>
-        </ul>
-        <div class="pcb-tech mono">
-          <span>Symfony</span><span>JavaFX</span><span>PHP</span><span>MySQL</span><span>Doctrine ORM</span><span>Stripe API</span>
-        </div>
-        <p class="pcb-date mono">Completed March 2026</p>
-      </article>
-
-      <article class="pcb-card pcb-card--lg pcb-card--wip reveal">
-        <div class="pcb-card-head">
-          <span class="pcb-id mono">MOD-03</span>
-          <span class="led led--wip" aria-hidden="true"></span>
-        </div>
-        <p class="pcb-cat mono">IoT / Robotics · Personal Project</p>
-        <h3 class="pcb-title">Agribot</h3>
-        <p class="pcb-desc">
-          A small agricultural robot prototype built to sense, move, and react to its environment
-          on its own — an ESP32 wired to motor drivers, a servo, an ultrasonic sensor, a relay
-          module, and a mini water pump, all working together in an automation loop.
-        </p>
-        <div class="pcb-tech mono">
-          <span>ESP32</span><span>Motor Control</span><span>Ultrasonic Sensing</span><span>Embedded C</span><span>Wireless Comm</span>
-        </div>
-        <p class="pcb-status mono">// status: IN PROGRESS — building it on my own time</p>
-      </article>
-
-    </div>
-
-    <p class="eyebrow mono reveal projects-more-label">$ ls ~/projects --more</p>
-    <div class="project-grid project-grid--sm">
-
-      <article class="pcb-card reveal">
-        <div class="pcb-card-head">
-          <span class="pcb-id mono">MOD-04</span>
-          <span class="led" aria-hidden="true"></span>
-        </div>
-        <p class="pcb-cat mono">Web Development</p>
-        <h3 class="pcb-title pcb-title--sm">Green.tn</h3>
-        <p class="pcb-desc pcb-desc--sm">Website for a startup promoting energy-generating bicycles, with a reward system for ecological behaviour. Frontend–backend integration via RESTful APIs.</p>
-        <div class="pcb-tech mono"><span>Frontend</span><span>Backend</span><span>REST APIs</span></div>
-        <p class="pcb-date mono">Jan – May 2025</p>
-      </article>
-
-      <div class="pcb-link-pair">
-        <article class="pcb-card reveal">
-          <div class="pcb-card-head">
-            <span class="pcb-id mono">MOD-05</span>
-            <span class="led" aria-hidden="true"></span>
-          </div>
-          <p class="pcb-cat mono">Desktop Software</p>
-          <h3 class="pcb-title pcb-title--sm">AutoCare</h3>
-          <p class="pcb-desc pcb-desc--sm">Workshop management application with a Qt interface: customer management, appointment scheduling, and billing, connected to backend services via database integration.</p>
-          <div class="pcb-tech mono"><span>C++</span><span>Qt</span><span>SQL</span></div>
-          <p class="pcb-date mono">2024</p>
-        </article>
-
-        <div class="pcb-link-connector" aria-hidden="true">
-          <svg class="pcb-link-svg" viewBox="0 0 40 100" preserveAspectRatio="none">
-            <path class="pcb-link-trace" d="M20 0 V38 M20 62 V100" />
-            <circle class="pcb-link-node" cx="20" cy="6" r="3.5" />
-            <circle class="pcb-link-node" cx="20" cy="94" r="3.5" />
+  <main id="main-content" tabindex="-1">
+    <h1 class="visually-hidden">Hamza Slimani (ZEUS) · Two Worlds, One Brain</h1>
+    <div class="world world-engineer" id="engineer" data-world-panel="engineer">
+    <section class="hero engineer-hero" id="top" aria-labelledby="engineer-title">
+      <svg class="hero-traces" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+        <path id="hero-trace-a" pathLength="100" d="M0 120H260L330 50H630V175H880L945 110H1200"/>
+        <path id="hero-trace-b" pathLength="100" d="M0 582H145L245 682H520L582 620H750L818 688H1200"/>
+        <path id="hero-trace-c" pathLength="100" d="M1160 0V290L1050 400V530L1110 590V800M60 800V650L125 585V465M0 733H220L290 790H630M1100 0V240L1030 310"/>
+        <use href="#hero-trace-a" class="signal"/><use href="#hero-trace-b" class="signal"/><use href="#hero-trace-c" class="signal scroll-signal"/>
+        <circle cx="630" cy="175" r="5"/><circle cx="260" cy="120" r="5"/><circle cx="145" cy="582" r="5"/><circle cx="750" cy="620" r="5"/><circle cx="1050" cy="530" r="5"/><circle cx="125" cy="465" r="5"/><circle cx="1030" cy="310" r="5"/>
+      </svg>
+      <div class="shell engineer-stage">
+        <div class="stage-rule"><p class="eyebrow">01 / Engineer World</p><span>HAMZA SLIMANI <span aria-hidden="true">//</span> ZEUS</span></div>
+        <figure class="scope" aria-hidden="true">
+          <svg viewBox="0 0 760 410" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs><pattern id="scope-grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 38V0H38"/></pattern></defs>
+            <rect width="760" height="410" fill="url(#scope-grid)"/>
+            <path class="scope-axis" d="M0 205H760M380 0V410"/>
+            <path id="scope-pattern" class="scope-wave" pathLength="100" d="M0 235H93V172H138V245H188L213 214H254L278 365L307 73L331 279L359 184L397 235H451V112H514V282H567V235H760"/>
+            <use href="#scope-pattern" class="signal scope-pulse"/><use href="#scope-pattern" class="signal probe-signal"/>
+            <circle cx="307" cy="73" r="5"/><circle cx="514" cy="282" r="5"/>
           </svg>
-          <span class="pcb-link-tag mono">LINKED</span>
-        </div>
-
-        <article class="pcb-card reveal">
-          <div class="pcb-card-head">
-            <span class="pcb-id mono">MOD-06</span>
-            <span class="led" aria-hidden="true"></span>
-          </div>
-          <p class="pcb-cat mono">AI / Computer Vision</p>
-          <h3 class="pcb-title pcb-title--sm">Plate Recognition</h3>
-          <p class="pcb-desc pcb-desc--sm">Camera → image processing → plate detection → character recognition → extracted vehicle data.</p>
-          <div class="pcb-tech mono"><span>Computer Vision</span><span>Image Processing</span></div>
-        </article>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ SKILLS ============ -->
-<section class="section skills" id="skills">
-  <div class="container">
-    <p class="eyebrow mono reveal">$ system_info --specs</p>
-    <h2 class="section-title reveal">Stack &amp; specs</h2>
-
-    <div class="spec-sheet reveal">
-      <div class="spec-row">
-        <span class="spec-key mono">LANGUAGES</span>
-        <span class="spec-val mono">Python · Java · C · C++ · mikroC · PL/SQL · HTML · PHP · JavaScript</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-key mono">FRAMEWORKS</span>
-        <span class="spec-val mono">Symfony · JavaFX · Qt · React Native</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-key mono">AI / CV</span>
-        <span class="spec-val mono">OpenCV · PyTorch · TensorFlow · Computer Vision · OCR</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-key mono">EMBEDDED</span>
-        <span class="spec-val mono">ESP32 · Arduino · Sensors · Robotics · IoT Architectures</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-key mono">SOFTWARE &amp; TOOLS</span>
-        <span class="spec-val mono">MS Office · Canva · Adobe Premiere Pro · Photoshop · Illustrator · Unity · Blender · SolidWorks · Flutter Flow</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-key mono">DEV TOOLS</span>
-        <span class="spec-val mono">Git · GitHub · Linux · VS Code · IntelliJ · Qt Creator</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-key mono">SOFT SKILLS</span>
-        <span class="spec-val mono">Leadership · Event Management · Public Speaking · Teamwork · Problem Solving</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-key mono">LANGUAGES (SPOKEN)</span>
-        <span class="spec-val mono">Arabic — Native · French — B2 · English — B2</span>
-      </div>
-      <div class="spec-row">
-        <span class="spec-key mono">CERTIFICATIONS</span>
-        <span class="spec-val mono">French B2, Institut Français de Tunis · English B2, IELTS (British Council)</span>
-      </div>
-    </div>
-
-    <div class="net-log reveal">
-      <div class="net-log-head mono">network_lab.log</div>
-      <pre class="net-log-body mono">$ topics
-  IPv4 addressing, Subnetting, VLSM, DHCP, DNS, NAT, OSPF routing, Monitoring
-$ tools
-  GNS3, Linux, Prometheus, Grafana
-$ builds
-  Router backbone simulation · Network architecture design · Monitoring systems</pre>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TECH TICKER ============ -->
-<section class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>ESP32</span><span>·</span><span>Symfony</span><span>·</span><span>PyTorch</span><span>·</span><span>OpenCV</span><span>·</span><span>Arduino</span><span>·</span><span>JavaFX</span><span>·</span><span>TensorFlow</span><span>·</span><span>MySQL</span><span>·</span><span>Qt</span><span>·</span><span>Linux</span><span>·</span><span>OSPF</span><span>·</span><span>GNS3</span><span>·</span><span>Docker</span><span>·</span><span>REST</span><span>·</span><span>C++</span><span>·</span><span>Python</span><span>·</span>
-    <span>ESP32</span><span>·</span><span>Symfony</span><span>·</span><span>PyTorch</span><span>·</span><span>OpenCV</span><span>·</span><span>Arduino</span><span>·</span><span>JavaFX</span><span>·</span><span>TensorFlow</span><span>·</span><span>MySQL</span><span>·</span><span>Qt</span><span>·</span><span>Linux</span><span>·</span><span>OSPF</span><span>·</span><span>GNS3</span><span>·</span><span>Docker</span><span>·</span><span>REST</span><span>·</span><span>C++</span><span>·</span><span>Python</span><span>·</span>
-  </div>
-</section>
-
-<!-- ============ MODE SWITCH ============ -->
-<section class="mode-switch reveal" id="mode-switch">
-  <div class="container mode-switch-inner">
-    <span class="mode-label mono mode-label--eng">ENGINEER</span>
-    <button type="button" class="toggle-track" id="toggle-track" aria-label="Toggle creative mode" aria-pressed="false">
-      <div class="toggle-knob"></div>
-    </button>
-    <span class="mode-label mono mode-label--create">CREATE</span>
-  </div>
-  <p class="mode-tagline">A project isn't finished when it works. It's finished when people want to use it.</p>
-</section>
-
-<!-- ============ CREATIVE / LAB ============ -->
-<section class="section lab" id="lab">
-  <div class="lab-glow" aria-hidden="true"></div>
-  <div class="container">
-    <p class="eyebrow mono eyebrow--warm reveal">// BEYOND CODE</p>
-    <h2 class="section-title section-title--warm reveal">The creative side</h2>
-    <p class="lab-intro reveal">Engineering isn't the only thing I enjoy. I like the creative side of technology just as much — because a project's story matters as much as its stack.</p>
-
-    <div class="hobby-grid">
-      <article class="hobby-card reveal">
-        <span class="hobby-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7 21l-5 1 1-5Z"/><path d="M14.5 5.5 18.5 9.5"/></svg>
-        </span>
-        <h3>Design</h3>
-        <p>UI/UX, visual identity, clean interfaces — choosing colors, layouts, and experiences. A project isn't only about making something work. It's also about making people want to use it.</p>
-      </article>
-      <article class="hobby-card reveal">
-        <span class="hobby-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M3 7 6 3h3L6 7Z"/><path d="M10 7 13 3h3l-3 4Z"/><path d="M17 7 20 3v4Z"/></svg>
-        </span>
-        <h3>Content &amp; Editing</h3>
-        <p>Video editing, visual storytelling, presentations, project demos — turning complex ideas into something simple and enjoyable to watch.</p>
-      </article>
-      <article class="hobby-card reveal">
-        <span class="hobby-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5Z"/></svg>
-        </span>
-        <h3>Storytelling</h3>
-        <p>Not just "here's my app" — why the idea started, what problem it solves, the challenges, the mistakes, the result. Every project has a story.</p>
-      </article>
-      <article class="hobby-card reveal">
-        <span class="hobby-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a4.5 4.5 0 0 0-4.5 4.5c0 1.2.4 2 1 2.7-.6.5-1 1.3-1 2.3a3 3 0 0 0 3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3v-11A2.5 2.5 0 0 0 11 3.5"/><circle cx="7" cy="9.5" r=".6" fill="currentColor" stroke="none"/><circle cx="10" cy="13.5" r=".6" fill="currentColor" stroke="none"/><circle cx="7" cy="15.5" r=".6" fill="currentColor" stroke="none"/></svg>
-        </span>
-        <h3>Creative Problem Solving</h3>
-        <p>Mixing technical and creative thinking — interface design, presentations, and unique ways to explain technical ideas with personality.</p>
-      </article>
-      <article class="hobby-card reveal">
-        <span class="hobby-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 12 3v12Z"/><path d="M12 15 20 11 12 3Z" opacity=".55"/><path d="M2.5 18c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/></svg>
-        </span>
-        <h3>Sports &amp; Outdoors</h3>
-        <p>Before hours behind screens, I practiced laser sailing. Competition mindset built discipline, patience, adaptability, and problem-solving under pressure.</p>
-      </article>
-    </div>
-
-    <div class="philosophy reveal">
-      <p class="philosophy-line">Technology should not only <span>work</span>.<br>It should <span>communicate</span>.</p>
-      <div class="philosophy-pillars mono">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12M19.07 19.07l-2.12-2.12M7.05 7.05 4.93 4.93"/></svg>Engineering</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7 21l-5 1 1-5Z"/></svg>Design</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5Z"/></svg>Storytelling</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.7 10.7c.5.4.7 1 .7 1.6V16h6v-.7c0-.6.3-1.2.7-1.6A6 6 0 0 0 12 3Z"/></svg>Creativity</span>
-      </div>
-      <p class="philosophy-sub">The best creations are the ones people understand, remember, and enjoy.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EXPERIENCE ============ -->
-<section class="section timeline" id="experience">
-  <div class="container">
-    <p class="eyebrow mono reveal">$ cat career.log</p>
-    <h2 class="section-title reveal">Path so far</h2>
-
-    <div class="tl reveal">
-      <div class="tl-item reveal">
-        <span class="tl-index mono">01</span>
-        <div class="tl-body">
-          <h3>ESPRIT, Tunisia</h3>
-          <p class="tl-meta mono">IoT &amp; Embedded Systems Engineering — 2023 – Present</p>
-          <p>Specializing in connected devices, robotics, and the software that ties them together.</p>
-          <div class="tl-level mono">
-            <span class="tl-level-tag">LVL 04</span>
-            <span class="tl-level-bar"><span class="tl-level-fill"></span></span>
-            <span class="tl-level-progress">4/5</span>
-            <span class="tl-level-status">ALMOST THERE</span>
+          <figcaption>ZEUS / OSCILLOSCOPE STUDY</figcaption>
+        </figure>
+        <div class="hero-copy">
+          <h2 id="engineer-title" class="engineer-title" tabindex="-1" aria-label="Build. Break. Debug. Repeat."><span class="title-line glitch-mark" data-text="BUILD. BREAK.">Build. Break.</span> <span class="title-line glitch-mark engineer-accent" data-text="DEBUG. REPEAT.">Debug. Repeat.</span></h2>
+          <p class="hero-description">I'm Hamza, a fourth-year Computer Engineering student at ESPRIT. I build embedded systems, Linux images and the occasional AI experiment. Everything works until the demonstration.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#projects" data-magnetic>Explore the builds <span aria-hidden="true">↘</span></a>
           </div>
         </div>
+        <nav class="engineer-index" aria-label="Engineer World navigation">
+          <a href="#projects"><span>01</span> Project bench <b aria-hidden="true">↘</b></a>
+          <a href="#terminal"><span>02</span> Terminal <b aria-hidden="true">&gt;_</b></a>
+          <a href="#skills"><span>03</span> Stack <b aria-hidden="true">↘</b></a>
+          <a href="#experience"><span>04</span> Career log <b aria-hidden="true">↘</b></a>
+        </nav>
       </div>
+      <a class="scroll-cue" href="#terminal">Scroll <span aria-hidden="true"></span></a>
+    </section>
 
-      <div class="tl-combo reveal">
-        <div class="tl-combo-badge">
-          <span class="tl-combo-word">COMBO</span>
-          <span class="tl-combo-x">×2</span>
+    <section class="section terminal-bench" id="terminal" aria-labelledby="terminal-title">
+      <div class="shell bench-layout">
+        <div class="section-heading">
+          <p class="eyebrow">// Live terminal</p>
+          <h2 id="terminal-title">Talk to the machine.</h2>
+          <p>Type <code>help</code> to poke around. It can change worlds, find a build, or explain why the camera isn't talking to me.</p>
         </div>
-
-        <div class="tl-item tl-item--combo">
-          <span class="tl-index mono">02</span>
-          <div class="tl-body">
-            <h3>Unicom Digital Agency</h3>
-            <p class="tl-meta mono">Development Intern · Bizerte, Tunisia — 2026</p>
-            <p>Second run with the crew — spent this internship building and shipping <strong>ScanToSee</strong>, the QR-menu platform, from prototype to completed product.</p>
+        <div class="boot-terminal" role="group" aria-label="ZEUS boot terminal">
+          <div class="terminal-bar">
+            <span><span class="terminal-prompt" aria-hidden="true">&gt;_</span> zeus@boot / boot.log</span>
+            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
-        </div>
-
-        <div class="tl-combo-divider" aria-hidden="true"><span>+1</span></div>
-
-        <div class="tl-item tl-item--combo">
-          <span class="tl-index mono">03</span>
-          <div class="tl-body">
-            <h3>Unicom Digital Agency</h3>
-            <p class="tl-meta mono">Development Intern · Bizerte, Tunisia — Aug – Sep 2025</p>
-            <p>Designed and developed full-stack web applications with PHP, JavaScript, HTML, CSS, and MySQL. Built secure user authentication with password encryption and input validation, and applied web security best practices, database integration, and testing methodologies.</p>
+          <div class="board" aria-hidden="true">
+            <svg class="board-traces" viewBox="0 0 480 272" preserveAspectRatio="xMidYMid slice" fill="none">
+              <g class="trace-muted">
+                <path d="M0 27h95l59 59h24M0 64h75l41 41h62M0 203h89l37-37h52M0 235h105l49-49h24M44 0v15l66 66m33-81v30l56 56M88 272v-22l67-67m10 89v-40l49-49M480 26h-101l-60 60h-17M480 56h-58l-42 42h-78M480 234h-100l-52-52h-26m178 21h-52l-39-39h-87M370 0v25l-62 62m25-87v24l-61 61m63 187v-35l-57-57m130 92v-29l-64-64"/>
+                <path d="M18 121h67l16 16h77M30 154h70l10-10h68M462 120h-71l-16 16h-73m150 18h-68l-12-11h-70M16 95h20m-20 88h41m380-93h30m-22 91h22"/>
+              </g>
+              <g class="trace-live">
+                <path id="chip-trace-in" pathLength="100" d="M48 48h58l65 65h18M35 223h68l65-65h21"/>
+                <path id="chip-trace-out" pathLength="100" d="M431 39h-54l-70 70h-17m154 110h-53l-65-65h-36M240 30v55m0 101v54"/>
+                <use href="#chip-trace-in" class="signal"/><use href="#chip-trace-out" class="signal"/>
+                <use href="#chip-trace-in" class="signal probe-signal"/>
+                <circle cx="48" cy="48" r="4"/><circle cx="35" cy="223" r="4"/><circle cx="431" cy="39" r="4"/><circle cx="444" cy="219" r="4"/><circle cx="240" cy="30" r="4"/><circle cx="240" cy="240" r="4"/>
+                <circle cx="116" cy="105" r="3"/><circle cx="89" cy="203" r="3"/><circle cx="389" cy="164" r="3"/><circle cx="380" cy="98" r="3"/>
+              </g>
+            </svg>
+            <div class="board-chip">
+              <svg viewBox="0 0 32 32"><path d="M17 4 7 18h8l-1 10 11-15h-9z"/></svg>
+              <span>ZEUS</span>
+            </div>
           </div>
+          <div class="terminal-output">
+            <p data-boot><span class="terminal-prompt">$</span> whoami <span class="terminal-value">Hamza Slimani (ZEUS)</span></p>
+            <p data-boot><span class="terminal-prompt">$</span> profile <span class="terminal-value">ESPRIT / Year 4 of 5</span></p>
+            <p data-boot><span class="terminal-prompt">$</span> focus <span class="terminal-value">IoT &amp; Embedded Systems</span></p>
+            <p data-boot><span class="terminal-prompt">$</span> status <span class="terminal-value glitch-mark" data-text="Operational. Allegedly." data-ambient-glitch>Operational. Allegedly.<span class="term-cursor" aria-hidden="true"></span></span></p>
+          </div>
+          <div class="terminal-footer">
+            <span class="terminal-comment">// Coffee.exe running.</span>
+            <button class="uptime" id="uptime" type="button" aria-label="Pause uptime counter" aria-pressed="false" hidden>
+              Uptime <span id="uptime-clock" aria-hidden="true">00:00:00</span>
+              <span class="uptime-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <details class="terminal-console" id="terminal-console" hidden>
+            <summary><span aria-hidden="true">&gt;_</span> Command terminal <kbd>Ctrl + `</kbd></summary>
+            <div class="console-inner">
+              <div class="console-log" id="console-log" role="log" aria-label="Terminal output" tabindex="0">
+                <p>Type <code>help</code> to see the local commands.</p>
+              </div>
+              <form class="console-form" id="console-form">
+                <label for="console-command"><span aria-hidden="true">$</span><span class="visually-hidden">Terminal command</span></label>
+                <input id="console-command" name="command" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" enterkeyhint="go">
+                <button type="submit">Run</button>
+              </form>
+            </div>
+          </details>
         </div>
-
-        <p class="tl-combo-quip mono">// same crew, two summers — 2 more combo hits for LEVEL GOD</p>
       </div>
+    </section>
 
-      <div class="tl-item tl-item--end reveal">
-        <span class="tl-index mono">04</span>
-        <div class="tl-body">
-          <h3>SM Tunis Acier</h3>
-          <p class="tl-meta mono">Maintenance Intern · Bizerte, Tunisia — Jan – Feb 2023</p>
-          <p>Contributed to maintenance of steel manufacturing equipment and industrial machinery — mechanical inspections, fault analysis, and maintenance planning to cut equipment downtime. Applied SolidWorks for mechanical modelling and technical documentation.</p>
+    <section class="about section-compact" id="about" aria-labelledby="about-title">
+      <div class="shell editorial-grid">
+        <div>
+          <p class="eyebrow">$ whoami</p>
+          <h2 id="about-title">About me</h2>
         </div>
+        <div class="about-copy">
+          <p>I'm a fourth-year Computer Engineering student at ESPRIT, specializing in IoT and Embedded Systems. I'm also the kind of person who can't leave a problem alone once I've noticed it. I have to at least <em>try</em> to build something that fixes it.</p>
+          <p>Sometimes that means a SolidWorks assembly and firmware. Other times it means a Linux image, an AI experiment or an afternoon making SVGs. It also means late debugging sessions, dead ends, and learning mostly by breaking things first.</p>
+          <p class="terminal-comment">// Debugging since forever.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">$ ls ~/projects --featured</p>
+          <h2 id="projects-title">Things I've built</h2>
+        </div>
+        <div class="project-grid">
+          <article class="pcb-card flagship linux-feature" data-reveal>
+            <div class="feature-copy">
+            <div class="card-meta"><span class="category">Embedded Linux</span><time datetime="2026">2026</time></div>
+            <h3>Custom Linux for Raspberry Pi 4</h3>
+            <p class="project-status"><span class="status-light" aria-hidden="true"></span> Hardware tested</p>
+            <p class="project-quip">I built my own Linux images for a Raspberry Pi because apparently installing one wasn't painful enough.</p>
+            <p>I made one build with Yocto Project and another with Buildroot. The payoff was getting both running on the Pi and connecting over Wi-Fi and SSH with no screen attached.</p>
+            <div class="signal-path" role="group" aria-label="Build flow">
+              <span>Yocto / Buildroot</span><span aria-hidden="true">→</span><span>Raspberry Pi 4</span><span aria-hidden="true">→</span><span>SSH</span>
+            </div>
+            <ul class="tech-list" aria-label="Technologies">
+              <li>Yocto Project</li><li>Buildroot</li><li>Raspberry Pi 4</li><li>Embedded Linux</li><li>Bash</li><li>SSH</li>
+            </ul>
+            <details class="inspection">
+              <summary>Inspect the Linux build</summary>
+              <div class="inspection-body">
+                <p class="inspection-label">/ boot path</p>
+                <p>I set up cross-compilation, configured the kernel and put together a root filesystem for each build. Testing on the actual Pi was how I checked that the images could join Wi-Fi and accept SSH connections headlessly.</p>
+                <dl><div><dt>Build hosts</dt><dd>Yocto Project and Buildroot toolchains</dd></div><div><dt>Test target</dt><dd>Raspberry Pi 4, headless over Wi-Fi and SSH</dd></div></dl>
+              </div>
+            </details>
+            </div>
+            <figure class="linux-visual">
+              <figcaption><span aria-hidden="true">●</span> Raspberry Pi 4 / Build overview</figcaption>
+              <div class="kernel-lines">
+                <p><b>BUILD</b> <span>Yocto Project / Buildroot</span></p>
+                <p><b>KERNEL</b> <span>Cross-compiled for the Pi</span></p>
+                <p><b>ROOTFS</b> <span>Custom filesystem</span></p>
+                <p><b>LINK</b> <span>Wi-Fi up. SSH confirmed.</span></p>
+              </div>
+              <svg viewBox="0 0 420 104" fill="none" aria-hidden="true">
+                <path id="linux-route" pathLength="100" d="M12 23H102L133 52H277L308 81H408M12 81H102L133 52M277 52L308 23H408"/>
+                <use href="#linux-route" class="signal"/>
+                <circle cx="12" cy="23" r="5"/><circle cx="12" cy="81" r="5"/><circle cx="408" cy="23" r="5"/><circle cx="408" cy="81" r="5"/>
+              </svg>
+            </figure>
+          </article>
+
+          <article class="pcb-card flagship water-feature" data-reveal>
+            <div class="card-meta"><span class="category">IoT / Embedded / Mechanical</span><time datetime="2026">2026</time></div>
+            <h3>Intelligent Water Quality Management System</h3>
+            <p class="project-status"><span class="status-light" aria-hidden="true"></span> Prototype</p>
+            <p class="project-quip">We wanted to automate a reservoir. For the prototype, the water quality was imaginary. The rack and pinion was very real.</p>
+            <p>Two ESP32 nodes combined simulated pH, turbidity and temperature with ultrasonic level sensing. That gave the control logic inputs for deciding when to irrigate and where to route water.</p>
+            <div class="flow-board" role="group" aria-label="Prototype signal path">
+              <details class="flow-node"><summary><span>INPUT / ESP32</span>Sensing node</summary><p>Ultrasonic level sensing with simulated pH, turbidity and temperature.</p></details>
+              <details class="flow-node"><summary><span>LOGIC / ESP32</span>Control node</summary><p>Routes the simulated reservoir flow and decides when to irrigate.</p></details>
+              <details class="flow-node"><summary><span>OUTPUT / MOTION</span>Actuators</summary><p>The servo and stepper drive the prototype, including the 3D-printed rack-and-pinion.</p></details>
+            </div>
+            <ul class="tech-list" aria-label="Technologies">
+              <li>ESP32</li><li>PlatformIO</li><li>Embedded C/C++</li><li>SolidWorks</li><li>3D printing</li>
+            </ul>
+            <details class="inspection">
+              <summary>Inspect the reservoir mechanism</summary>
+              <div class="inspection-body">
+                <p class="inspection-label">/ how to move a pretend reservoir</p>
+                <p>A stepper motor drives a 3D-printed rack-and-pinion to simulate filling and emptying the reservoir. The prototype also integrates a servo. Simulated water quality readings let us exercise the routing logic without measuring water chemistry.</p>
+                <dl><div><dt>Inputs</dt><dd>Simulated pH, turbidity and temperature, plus ultrasonic level sensing</dd></div><div><dt>Outputs</dt><dd>Stepper and servo, with irrigation and routing logic</dd></div></dl>
+              </div>
+            </details>
+            <div class="repo-links"><a href="https://github.com/Hamza140926/WaterQuality-IoT" aria-label="Intelligent Water Quality Management System on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+          </article>
+
+          <article class="pcb-card research" data-reveal>
+            <div class="research-copy">
+              <div class="card-meta"><span class="category">Machine Learning / Academic Research</span><time datetime="2026">2026</time></div>
+              <h3>BUS-CoT <span>Breast ultrasound classification</span></h3>
+              <p class="project-status"><span class="status-light" aria-hidden="true"></span> Academic project and article completed</p>
+              <p class="project-quip">Started with a dataset. Ended up emotionally dependent on checkpoint files.</p>
+              <p>I wanted to see how feature-based artificial neural networks compared with image-based convolutional networks on breast ultrasound data. I built the pipeline so the comparison could be rerun.</p>
+              <ol class="research-path" aria-label="Research phases"><li>Prepare cohorts</li><li>Extract features</li><li>Train ANN and CNN</li><li>Evaluate held-out folds</li><li>Explain model outputs</li></ol>
+              <ul class="tech-list" aria-label="Technologies">
+                <li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>CNN</li><li>ANN</li><li>CUDA</li><li>MobileNetV2</li>
+              </ul>
+              <details class="inspection">
+                <summary>Inspect the experiment</summary>
+                <div class="inspection-body">
+                  <p class="inspection-label">/ experiment log</p>
+                  <p>I prepared the data, extracted features and used transfer learning for the image models. I added cross-validation and checkpoints to the GPU-assisted training workflow, then used SHAP, Integrated Gradients and permutation feature importance to examine what the models picked up.</p>
+                  <dl><div><dt>Model inputs</dt><dd>Engineered features for the ANN, images for the CNN</dd></div><div><dt>Evaluation</dt><dd>Five outer held-out folds. Academic evaluation only.</dd></div></dl>
+                </div>
+              </details>
+            </div>
+            <div class="results cohort-results">
+              <p class="results-title">Internal academic evaluation</p>
+              <div class="cohort primary-cohort">
+                <p>Primary / confirmed ultrasound</p><strong>79.02%</strong><span>ANN ensemble accuracy</span>
+                <div class="cohort-bar" aria-hidden="true"><span style="--bar:79.02%"></span></div>
+                <dl><div><dt>Lesions</dt><dd>3,294</dd></div><div><dt>Pooled out-of-fold ROC-AUC</dt><dd>0.8759</dd></div><div><dt>Outer held-out folds</dt><dd>5</dd></div></dl>
+              </div>
+              <div class="cohort exploratory-cohort">
+                <p>Exploratory / extended cohort</p><strong>81.4%</strong><span>Accuracy · 4,477 lesions</span>
+                <div class="cohort-bar" aria-hidden="true"><span style="--bar:81.4%"></span></div>
+              </div>
+              <p>These are academic evaluation results only. Clinical validation was outside the scope of the project.</p>
+            </div>
+          </article>
+
+          <article class="pcb-card enclosure-feature" data-reveal>
+            <div class="card-meta"><span class="category">Embedded Systems / Mechanical Design</span><time datetime="2026">2026</time></div>
+            <h3>Atmospheric Monitoring System</h3>
+            <p class="project-status"><span class="status-light" aria-hidden="true"></span> Prototype</p>
+            <figure class="enclosure-drawing">
+              <svg viewBox="0 0 360 145" fill="none" aria-hidden="true">
+                <path class="enclosure-outline" pathLength="100" d="M89 59L181 27L280 61L187 96Z M89 59V93L187 127V96 M187 127L280 92V61 M164 49l20-7 51 17-20 7Z M103 70l64 22 M104 77l62 22 M106 84l60 22 M208 105l54-20 M208 112l54-20"/>
+                <path class="drawing-guides" d="M63 58H80M64 94H80M69 58V94 M192 22L285 53 M199 17L291 49 M187 134L284 98 M96 55L181 25"/>
+                <circle cx="89" cy="59" r="3"/><circle cx="280" cy="61" r="3"/><circle cx="187" cy="127" r="3"/>
+              </svg>
+              <figcaption>Electronics enclosure / schematic illustration</figcaption>
+            </figure>
+            <p class="project-quip">The electronics were half the problem. Trying to fit them inside a box was the other half.</p>
+            <p>The sensors needed somewhere to live. I designed SolidWorks enclosures for the electronics and prepared the parts for additive manufacturing. On the embedded side, I developed a master/slave monitoring architecture.</p>
+            <ul class="tech-list" aria-label="Technologies">
+              <li>Microcontrollers</li><li>Embedded C/C++</li><li>Sensors</li><li>SolidWorks</li><li>Mechanical assemblies</li><li>3D printing</li>
+            </ul>
+            <details class="inspection">
+              <summary>Inspect the station layout</summary>
+              <div class="inspection-body">
+                <p class="inspection-label">/ two sides of the build</p>
+                <dl><div><dt>Electronics</dt><dd>Master/slave monitoring architecture for the sensors</dd></div><div><dt>Mechanical</dt><dd>SolidWorks enclosures for electronics and sensors, prepared for additive manufacturing</dd></div></dl>
+              </div>
+            </details>
+            <div class="repo-links"><a href="https://github.com/Hamza140926/Station-de-surveillance-atmosph-rique" aria-label="Atmospheric Monitoring System on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+          </article>
+
+          <article class="pcb-card greenhouse-feature" data-reveal>
+            <div class="card-meta"><span class="category">Industrial IoT / Connected Systems</span><time datetime="2026">2026</time></div>
+            <h3>Smart Greenhouse Monitoring and Control</h3>
+            <p class="project-status"><span class="status-light" aria-hidden="true"></span> Academic IoT integration</p>
+            <div class="channel-trace" aria-label="Telemetry path"><span>ESP32</span><span>MQTT</span><span>ThingsBoard</span></div>
+            <p>I wanted the greenhouse to make its own decisions and still let me take the controls. I wired up automatic and manual modes across ESP32 nodes, sensors and actuators, using MQTT, Mosquitto and a FastAPI gateway. ThingsBoard let me watch the readings live.</p>
+            <ul class="tech-list" aria-label="Technologies">
+              <li>ESP32</li><li>MQTT</li><li>Mosquitto</li><li>FastAPI</li><li>ThingsBoard</li><li>Sensors and actuators</li>
+            </ul>
+            <details class="inspection">
+              <summary>Inspect the control loop</summary>
+              <div class="inspection-body">
+                <p class="inspection-label">/ who gets the controls?</p>
+                <dl><div><dt>Telemetry</dt><dd>ESP32 nodes, MQTT through Mosquitto and live ThingsBoard monitoring</dd></div><div><dt>Control</dt><dd>Automatic and manual modes, remote actuators and a FastAPI gateway</dd></div></dl>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section supporting" id="more-projects" aria-labelledby="more-projects-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">$ ls ~/projects --more</p>
+          <h2 id="more-projects-title">Other builds and detours</h2>
+        </div>
+        <div class="support-grid">
+          <article class="pcb-card support-card support-wide" data-reveal>
+            <div class="card-meta"><span class="category">Professional Software / Computer Vision</span><time datetime="2026-08">Aug 2026</time></div>
+            <h3>ScanToSee</h3>
+            <p>It started as “replace paper menus with a QR code.” By the end of my second UNICOM internship, restaurants and cafés could use a dashboard to manage multilingual menus.</p>
+            <p>Then came the handwritten menus. I tried image preprocessing, OCR and handwriting recognition to extract structured menu data. Human handwriting is complicated, especially when everyone writes like they invented their own alphabet.</p>
+            <ul class="tech-list" aria-label="Technologies"><li>Symfony</li><li>PHP</li><li>MySQL</li><li>Python</li><li>OCR</li></ul>
+            <div class="repo-links">
+              <a href="https://github.com/Hamza140926/SCAN_TO_SEE">Platform on GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/Hamza140926/Handwritten-Menu-Scanner_V2">OCR experiment on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="pcb-card support-card support-wide" data-reveal>
+            <div class="card-meta"><span class="category">Agricultural Management / Web &amp; Desktop</span><time datetime="2026-03">Mar 2026</time></div>
+            <h3>FIRMA</h3>
+            <p>One agricultural management project, two interfaces. I worked on the Symfony web app and the JavaFX desktop app, covering Marketplace, Events, Technicians, Forum and User Management.</p>
+            <details>
+              <summary>Platform features</summary>
+              <p>The platform includes role-based authentication, Stripe payments, AI-assisted diagnostics, PDF reports and geolocation for finding technicians.</p>
+            </details>
+            <ul class="tech-list" aria-label="Technologies"><li>Symfony</li><li>JavaFX</li><li>MySQL</li><li>Doctrine ORM</li><li>Stripe</li></ul>
+            <div class="repo-links"><a href="https://github.com/Hamza140926/PROJET_PI_SYMFONY_FIRMA_3A7" aria-label="FIRMA on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+          </article>
+
+          <article class="pcb-card support-card" data-reveal>
+            <div class="card-meta"><span class="category">Sustainable Technology / Web</span><span>Jan to May 2025</span></div>
+            <h3>Green.tn</h3>
+            <p>What if pedaling earned you something? I worked on a site for a sustainable mobility startup that promoted energy-generating bikes and rewards for eco-friendly habits. My part included connecting the frontend and backend through REST APIs.</p>
+            <ul class="tech-list" aria-label="Technologies"><li>REST APIs</li><li>Web development</li></ul>
+          </article>
+
+          <article class="pcb-card support-card" data-reveal>
+            <div class="card-meta"><span class="category">Mobile Development</span><time datetime="2025">2025</time></div>
+            <h3>Mobile Art Platform</h3>
+            <p>I built a mobile app for an art community. The idea was to give people a place to read the news, find events, shop and talk in forums.</p>
+            <ul class="tech-list" aria-label="Technologies"><li>Java</li><li>React Native</li></ul>
+          </article>
+
+          <article class="pcb-card support-card camera-feature" data-reveal>
+            <div class="card-meta"><span class="category">Desktop / Embedded Hardware</span><time datetime="2024">2024</time></div>
+            <p class="hardware-status">DESKTOP: ONLINE <span>CAMERA: NEGOTIATING</span></p>
+            <h3>AutoCare</h3>
+            <p class="project-quip">The desktop app worked. The Arduino camera had other plans.</p>
+            <p>I built customer records, scheduling and billing into a C++/Qt app backed by a database. The camera was the experiment. I explored image capture, plate detection and character recognition with an Arduino and camera module.</p>
+            <ul class="tech-list" aria-label="Technologies"><li>C++</li><li>Qt</li><li>SQL</li><li>Arduino</li><li>Computer vision</li></ul>
+          </article>
+
+          <article class="pcb-card support-card game-feature" data-reveal>
+            <div class="card-meta"><span class="category">Embedded Controller / Game</span><time datetime="2023">2023</time></div>
+            <div class="game-screen" aria-hidden="true"><span>PLAYER 01</span><b>▣ ◇ ◇ ◇</b><span>10 INPUTS</span></div>
+            <h3>Quantum Sprint</h3>
+            <p class="project-quip">Normal people use a keyboard. First-year me decided to build a controller.</p>
+            <p>I wrote a game in C with SDL, then got it talking to an Arduino controller with ten buttons and a display. One of my first lessons in making hardware and software agree on what a button press means.</p>
+            <ul class="tech-list" aria-label="Technologies"><li>C</li><li>SDL</li><li>Arduino</li><li>Hardware/software integration</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-lined" id="skills" aria-labelledby="skills-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">$ system_info --specs</p>
+          <h2 id="skills-title">Stack &amp; specs</h2>
+        </div>
+        <div class="skill-grid">
+          <article><h3>Embedded systems</h3><p>STM32F407, ESP32, Arduino, Raspberry Pi, STM32CubeIDE, PlatformIO, ADC, DMA, UART, PWM, interrupts, hardware prototyping</p></article>
+          <article><h3>Embedded Linux</h3><p>Yocto Project, Buildroot, cross-compilation, kernel and root filesystem configuration, Wi-Fi, SSH</p></article>
+          <article><h3>IoT</h3><p>MQTT, Wi-Fi, ThingsBoard, distributed sensor and actuator architectures, telemetry, monitoring dashboards</p></article>
+          <article><h3>Mechanical design</h3><p>SolidWorks, 3D part modeling, mechanical assemblies, technical drawings, dimensioning, design for 3D printing and laser cutting</p></article>
+          <article><h3>Programming</h3><p>C, C++, Python, Java, JavaScript, PHP, SQL, PL/SQL, mikroC, Bash, PowerShell, HTML/CSS</p></article>
+          <article><h3>Software development</h3><p>Spring Boot, Angular, Symfony, JavaFX, Qt, FastAPI, React Native, SDL, FlutterFlow, REST APIs, MVC, MySQL, MariaDB</p></article>
+          <article><h3>Artificial intelligence</h3><p>PyTorch, scikit-learn, NumPy, Pandas, Jupyter, CNN, ANN, transfer learning, MobileNetV2, CUDA, image processing, feature extraction, explainable AI</p></article>
+          <article><h3>DevOps</h3><p>Git, GitHub, Docker, Docker Compose, Jenkins, CI/CD, SonarQube, Maven, Linux, WSL, VMware, VirtualBox, Grafana, Prometheus. Kubernetes experience is from academic Minikube labs.</p></article>
+          <article><h3>Creative design</h3><p>Adobe Photoshop, Illustrator and Premiere Pro, graphic design, video editing, digital art, SVG design, 3D visualization</p></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-run"><span>ESP32</span><span>Yocto Project</span><span>Buildroot</span><span>SolidWorks</span><span>PlatformIO</span><span>PyTorch</span><span>MQTT</span><span>FastAPI</span><span>Arduino</span><span>SDL</span></div>
+        <div class="ticker-run ticker-copy"><span>ESP32</span><span>Yocto Project</span><span>Buildroot</span><span>SolidWorks</span><span>PlatformIO</span><span>PyTorch</span><span>MQTT</span><span>FastAPI</span><span>Arduino</span><span>SDL</span></div>
       </div>
     </div>
 
-    <p class="tl-quip mono reveal">// echo "old habits" -&gt; used to be a sailor, now I just navigate stack traces.</p>
-  </div>
-</section>
+    <section class="section section-lined" id="experience" aria-labelledby="experience-title">
+      <div class="shell editorial-grid">
+        <div class="section-heading">
+          <p class="eyebrow">$ cat career.log</p>
+          <h2 id="experience-title">Path so far</h2>
+        </div>
+        <ol class="timeline" role="list">
+          <li class="timeline-entry">
+            <p class="timeline-date">2023 to present</p>
+            <h3>ESPRIT</h3>
+            <p>Fourth-year Computer Engineering student specializing in IoT and Embedded Systems.</p>
+            <div class="level"><span class="level-tag" aria-hidden="true">LVL 04</span><span class="level-meter" aria-hidden="true"></span><span>Academic year 4/5</span><span class="level-quip">ALMOST THERE</span></div>
+          </li>
+          <li class="timeline-entry timeline-combo">
+            <p class="combo-label" data-reveal>Internship combo <strong>×2</strong></p>
+            <h3>UNICOM Digital Agency</h3>
+            <div class="internship">
+              <p class="timeline-date">July to August 2026</p>
+              <h4>Software Development Intern</h4>
+              <p>Second run with the crew. I delivered ScanToSee and explored handwritten menu OCR and computer vision.</p>
+            </div>
+            <div class="internship">
+              <p class="timeline-date">August to September 2025</p>
+              <h4>Software Development Intern</h4>
+              <p>Developed full-stack applications with PHP, JavaScript, HTML, CSS and MySQL. I worked on authentication, database integration and software testing.</p>
+            </div>
+            <p class="combo-quip">// Same crew, two summers. 2 more combo hits for LEVEL GOD.</p>
+          </li>
+          <li class="timeline-entry">
+            <p class="timeline-date">January to February 2023</p>
+            <h3>SM Tunis Acier</h3>
+            <p class="timeline-role">Industrial Maintenance Intern</p>
+            <p>Helped maintain industrial machinery, carried out mechanical inspections, and used SolidWorks for modeling and technical documentation.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-<!-- ============ CONNECT / FOOTER ============ -->
-<footer class="section connect" id="connect">
-  <div class="container">
-    <p class="eyebrow mono reveal">$ connect()</p>
-    <h2 class="section-title reveal">Let's build something</h2>
-
-    <pre class="connect-code mono reveal">function connect() {
-  return {
-    github:   "<a href="https://github.com/Hamza140926" target="_blank" rel="noopener">github.com/Hamza140926</a>",
-    linkedin: "<a href="https://www.linkedin.com/in/hamza-slimani-iot" target="_blank" rel="noopener">linkedin.com/in/hamza-slimani-iot</a>",
-    email:    "<a href="mailto:zusslimani001122@gmail.com">zusslimani001122@gmail.com</a>"
-  };
-}</pre>
-
-    <div class="connect-links reveal">
-      <a href="https://github.com/Hamza140926" class="btn btn--primary" target="_blank" rel="noopener" data-magnetic>GitHub</a>
-      <a href="https://www.linkedin.com/in/hamza-slimani-iot" class="btn btn--ghost" target="_blank" rel="noopener" data-magnetic>LinkedIn</a>
-      <a href="mailto:zusslimani001122@gmail.com" class="btn btn--ghost" data-magnetic>Email</a>
     </div>
 
-    <p class="footer-note mono">© <span id="year"></span> Hamza Slimani — ZEUS. Built from scratch, obviously.</p>
-  </div>
-</footer>
+    <div class="world world-create" id="create" data-world-panel="create">
+      <section class="create-intro shell" aria-labelledby="create-title">
+        <div class="stage-rule"><p class="eyebrow">02 / Create World</p><span>HAMZA SLIMANI <span aria-hidden="true">//</span> ZEUS</span></div>
+        <div class="create-grid">
+          <div class="create-copy">
+            <h2 class="create-title" id="create-title" tabindex="-1" aria-label="Making weird things look good."><span class="glitch-mark" data-text="Making">Making</span> <em class="glitch-mark" data-text="weird">weird</em> <span class="glitch-mark" data-text="things look good.">things look good.</span></h2>
+            <p>I like seeing what happens when you give an engineer a sketchbook, a video timeline and access to a 3D printer.</p>
+            <p class="studio-aside">Sometimes the design works before the code does. Disturbing.</p>
+          </div>
+          <figure class="studio-print" id="print">
+            <div class="print-frame">
+              <svg class="print-fallback" viewBox="0 0 640 500" aria-hidden="true" fill="none">
+                <defs>
+                  <pattern id="ink-dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#7d492f"/></pattern>
+                  <path id="ink-loop" d="M95 262C83 130 321 75 473 141C624 206 491 392 313 399C153 405 35 309 135 189C250 53 535 99 554 260C571 396 340 442 198 349C77 270 240 133 391 151C526 166 556 324 429 366"/>
+                </defs>
+                <rect width="640" height="500" fill="#24130f"/>
+                <rect x="15" y="15" width="610" height="470" fill="url(#ink-dots)"/>
+                <g stroke="#f8884d" stroke-width="2">
+                  <use href="#ink-loop"/><use href="#ink-loop" transform="rotate(8 320 250)"/><use href="#ink-loop" transform="rotate(16 320 250)"/><use href="#ink-loop" transform="rotate(24 320 250)"/><use href="#ink-loop" transform="rotate(32 320 250)"/><use href="#ink-loop" transform="rotate(40 320 250)"/><use href="#ink-loop" transform="rotate(48 320 250)"/><use href="#ink-loop" transform="rotate(56 320 250)"/>
+                </g>
+              </svg>
+              <canvas id="print-canvas" aria-hidden="true" hidden></canvas>
+            </div>
+            <figcaption class="print-caption"><span><strong id="print-name">Ink field</strong> / Procedural study for this site</span><button class="print-shuffle" type="button" id="print-shuffle" hidden>New variation <span aria-hidden="true">↻</span></button></figcaption>
+            <div class="print-controls" id="print-controls" role="group" aria-label="Procedural studies" hidden>
+              <button type="button" data-print="ink" aria-pressed="true">Ink field</button><button type="button" data-print="moire" aria-pressed="false">Interference</button><button type="button" data-print="plotter" aria-pressed="false">Plotter</button>
+            </div>
+          </figure>
+        </div>
+        <nav class="studio-index" aria-label="Create World navigation">
+          <a href="#print">Live print <span aria-hidden="true">↘</span></a>
+          <a href="#lab">Studio notes <span aria-hidden="true">↘</span></a>
+          <a href="#sailing">On the water <span aria-hidden="true">↘</span></a>
+        </nav>
+      </section>
+      <section class="studio-notes section" id="lab" aria-labelledby="lab-title">
+        <div class="shell">
+          <header class="section-heading"><p class="eyebrow">Design / Editing / Visualization</p><h2 id="lab-title">Away from the bench.</h2></header>
+          <div class="creative-grid">
+            <article>
+              <div class="studio-icon studio-icon-draw" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div><p class="studio-medium">Illustrator / Photoshop / SVG</p><h3>Graphic design &amp; digital art</h3><p>I like messing with visual identity, layouts and SVGs. Sometimes drawing the interface is how I notice I've made the task harder than it needs to be.</p></div>
+            </article>
+            <article>
+              <div class="studio-icon studio-icon-edit" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div><p class="studio-medium">Premiere Pro / Technical presentations</p><h3>Video &amp; project demos</h3><p>I edit videos, make demos and put together technical presentations. “Here's my app” is the short version. I like showing the moving parts and the mistakes that got me there.</p></div>
+            </article>
+            <article>
+              <div class="studio-icon studio-icon-cad" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div><p class="studio-medium">SolidWorks / 3D visualization</p><h3>Mechanical CAD visualization</h3><p>I use CAD views to see how parts fit and move before printing them. A section view is cheaper than another print.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="sailing section" id="sailing" aria-labelledby="sailing-title">
+        <div class="shell">
+          <header class="section-heading"><p class="eyebrow">Laser 4.7 / 2018</p><h2 id="sailing-title">Before stack traces, there were waves.</h2></header>
+          <div class="sailing-body">
+            <svg aria-hidden="true" viewBox="0 0 620 230" fill="none">
+              <path class="boat-sail" d="M315 33L330 165L222 147Z"/><path d="m337 65 9 100 78-22-87-78Z"/><path class="boat-hull" d="M217 176H439L394 198H257Z"/>
+              <path d="M0 199c50-34 104-34 158 0s108 34 162 0 108-34 162 0 108 34 162 0M0 213c50-34 104-34 158 0s108 34 162 0 108-34 162 0 108 34 162 0"/>
+            </svg>
+            <p>I was a member of the Tunisian National Laser Sailing Team in 2018. I represented Sport Nautique Bizertin in national Laser 4.7 competitions and high-performance training.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 
-</main>
-
-<script src="script.js"></script>
+  <footer class="section contact" id="connect" aria-labelledby="contact-title">
+    <div class="shell">
+      <div class="contact-grid">
+        <div><p class="eyebrow">Hamza Slimani / ZEUS</p><h2 id="contact-title">Same brain. Same inbox.</h2><p>Ideas, builds and good excuses for a coffee.</p></div>
+        <address class="contact-links">
+          <a href="mailto:zusslimani001122@gmail.com"><span>Email</span><span>zusslimani001122@gmail.com <span aria-hidden="true">↗</span></span></a>
+          <a href="https://github.com/Hamza140926"><span>GitHub</span><span>Hamza140926 <span aria-hidden="true">↗</span></span></a>
+          <a href="https://www.linkedin.com/in/hamza-slimani-iot"><span>LinkedIn</span><span>Hamza Slimani <span aria-hidden="true">↗</span></span></a>
+        </address>
+      </div>
+      <div class="footer-bar"><span>© 2026 Hamza Slimani / ZEUS. Built from scratch, obviously.</span><a href="#engineer" data-home-world>Back to this world ↑</a></div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,442 +1,642 @@
-// ============================================
-// BOOT TERMINAL TYPING EFFECT
-// ============================================
-const bootLines = [
-  { type: 'prompt', text: 'whoami' },
-  { type: 'out',    text: 'Hamza Slimani — ZEUS' },
-  { type: 'prompt', text: 'role' },
-  { type: 'out',    text: 'IoT & Embedded Systems Engineering Student, ESPRIT' },
-  { type: 'prompt', text: 'mission' },
-  { type: 'out',    text: 'Turn ideas into working systems' },
-  { type: 'comment',text: '// status: ONLINE' },
-];
+const root = document.documentElement;
+const hero = document.querySelector('.hero');
+const heroCopy = document.querySelector('.hero-copy');
+const heroTraces = document.querySelector('.hero-traces');
+const zeusBadge = document.querySelector('#zeus-trigger');
+const worldPanels = new Map(Array.from(document.querySelectorAll('[data-world-panel]'), panel => [panel.dataset.worldPanel, panel]));
+const worldLinks = document.querySelectorAll('[data-world-link]');
+const worldWipe = document.querySelector('#world-wipe');
+const wipeLabel = document.querySelector('#wipe-label');
+const homeWorld = document.querySelector('[data-home-world]');
+const motionToggle = document.querySelector('#motion-toggle');
+const motionIndicator = document.querySelector('#motion-indicator');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const scrollProgress = document.querySelector('#scroll-progress');
+const uptime = document.querySelector('#uptime');
+const clock = document.querySelector('#uptime-clock');
+const cursor = document.querySelector('#cursor');
+const cursorHud = document.querySelector('#cursor-hud');
+const terminal = document.querySelector('#terminal-console');
+const terminalSummary = terminal.querySelector('summary');
+const commandInput = document.querySelector('#console-command');
+const terminalLog = document.querySelector('#console-log');
+const cursorLabels = { A: 'OPEN', BUTTON: 'PRESS', SUMMARY: 'UNLATCH', INPUT: 'TYPE' };
 
-function typeTerminal(target, lines, opts = {}) {
-  const { charDelay = 22, lineDelay = 320, startDelay = 400 } = opts;
-  let lineIndex = 0;
+function readSetting(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
 
-  function typeLine() {
-    if (lineIndex >= lines.length) {
-      const cursor = document.createElement('span');
-      cursor.className = 'term-cursor';
-      target.appendChild(cursor);
+function saveSetting(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* The choice still applies here. */ }
+}
+
+let motionChoice = readSetting('zeus-motion');
+const fullMotion = () => root.dataset.motion === 'full';
+const canAnimate = () => fullMotion() && !document.hidden;
+let transitionTimeout;
+const glitchTimers = new WeakMap();
+
+function glitch(element) {
+  if (!canAnimate() || glitchTimers.has(element)) return;
+  element.classList.add('is-glitching');
+  glitchTimers.set(element, setTimeout(() => {
+    element.classList.remove('is-glitching');
+    glitchTimers.delete(element);
+  }, 420));
+}
+
+function pulseCircuit() {
+  if (!canAnimate()) return;
+  clearTimeout(transitionTimeout);
+  root.classList.add('mode-transition');
+  transitionTimeout = setTimeout(() => root.classList.remove('mode-transition'), 610);
+}
+
+let worldSwapTimer;
+let worldFinishTimer;
+let pendingWorld;
+
+function clearWorldWipe() {
+  clearTimeout(worldSwapTimer);
+  clearTimeout(worldFinishTimer);
+  pendingWorld = undefined;
+  worldWipe.classList.remove('is-switching');
+  worldWipe.hidden = true;
+  worldPanels.forEach(panel => panel.classList.remove('world-arrival'));
+}
+
+function activateWorld(world, target, focus) {
+  const previous = root.dataset.world;
+  if (world !== previous) {
+    clearPointer();
+    terminal.open = false;
+    root.dataset.world = world;
+    worldPanels.forEach((panel, name) => { panel.hidden = name !== world; });
+    worldLinks.forEach(link => {
+      if (link.dataset.worldLink === world) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    homeWorld.href = `#${world}`;
+    document.querySelector('meta[name="theme-color"]').content = world === 'create' ? '#f2e8d7' : '#0b0f0c';
+    saveSetting('zeus-mode', world);
+    setRevealObservation();
+    updateUptime();
+    document.dispatchEvent(new Event('zeus:world'));
+  }
+  if (target) {
+    target.scrollIntoView({ block: 'start' });
+    if (focus) {
+      const heading = target.matches('[data-world-panel]') ? target.querySelector('[tabindex="-1"]') :
+        target.querySelector('h2') || target;
+      if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+  scheduleProgress();
+}
+
+function route({ initial = false, focus = false } = {}) {
+  const hash = location.hash.slice(1);
+  const target = hash ? document.getElementById(hash) : null;
+  const targetWorld = target?.closest('[data-world-panel]')?.dataset.worldPanel;
+  const previous = root.dataset.world;
+  const saved = readSetting('zeus-mode') === 'create' ? 'create' : 'engineer';
+  const nextWorld = targetWorld || previous || saved;
+  const section = target || (initial || nextWorld !== previous ? worldPanels.get(nextWorld) : null);
+  const changing = previous && nextWorld !== previous;
+  clearWorldWipe();
+  if (!initial && !changing && !focus) return;
+  if (!changing || !canAnimate()) {
+    activateWorld(nextWorld, section, focus);
+    return;
+  }
+
+  const panel = worldPanels.get(nextWorld);
+  pendingWorld = () => {
+    activateWorld(nextWorld, section, focus);
+    panel.classList.add('world-arrival');
+    pulseCircuit();
+  };
+  worldWipe.dataset.next = nextWorld;
+  wipeLabel.textContent = nextWorld === 'create' ? 'LOADING THE STUDIO' : 'HARDWARE DETECTED. COOPERATION PENDING.';
+  worldWipe.hidden = false;
+  worldWipe.classList.add('is-switching');
+  worldSwapTimer = setTimeout(() => {
+    pendingWorld?.();
+    pendingWorld = undefined;
+  }, 195);
+  worldFinishTimer = setTimeout(() => {
+    clearWorldWipe();
+  }, 505);
+}
+
+function navigate(id) {
+  if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+  route({ focus: true });
+}
+
+window.addEventListener('hashchange', () => route());
+document.querySelectorAll('[data-world-link], [data-home-world]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+    event.preventDefault();
+    navigate(link.hash.slice(1));
+  });
+});
+zeusBadge.hidden = false;
+zeusBadge.addEventListener('click', () => {
+  glitch(zeusBadge);
+  pulseCircuit();
+  document.dispatchEvent(new Event('zeus:signal'));
+});
+
+let progressFrame = 0;
+function scheduleProgress() {
+  if (progressFrame) return;
+  progressFrame = requestAnimationFrame(() => {
+    progressFrame = 0;
+    const range = root.scrollHeight - root.clientHeight;
+    const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+    scrollProgress.style.transform = `scaleX(${progress})`;
+    if (fullMotion()) root.style.setProperty('--scroll-charge', Math.round(-progress * 220));
+  });
+}
+
+window.addEventListener('scroll', scheduleProgress, { passive: true });
+window.addEventListener('resize', scheduleProgress);
+if ('ResizeObserver' in window) {
+  new ResizeObserver(scheduleProgress).observe(document.body);
+} else {
+  document.addEventListener('toggle', scheduleProgress, true);
+}
+scheduleProgress();
+
+let uptimeTimer;
+
+function tickUptime() {
+  const elapsed = Math.floor(performance.now() / 1000);
+  const time = [Math.floor(elapsed / 3600), Math.floor(elapsed / 60) % 60, elapsed % 60];
+  clock.textContent = time.map(value => String(value).padStart(2, '0')).join(':');
+}
+
+function updateUptime() {
+  clearInterval(uptimeTimer);
+  if (document.hidden || root.dataset.world === 'create' || uptime.getAttribute('aria-pressed') === 'true') return;
+  tickUptime();
+  uptimeTimer = setInterval(tickUptime, 1000);
+}
+
+uptime.addEventListener('click', () => {
+  uptime.setAttribute('aria-pressed', String(uptime.getAttribute('aria-pressed') !== 'true'));
+  updateUptime();
+});
+uptime.hidden = false;
+updateUptime();
+
+function prepareHeadline(heading) {
+  const text = heading.textContent.trim();
+  const spoken = document.createElement('span');
+  spoken.className = 'visually-hidden';
+  spoken.textContent = text;
+  const visual = document.createElement('span');
+  visual.className = 'title-glyphs';
+  visual.dataset.text = text;
+  visual.setAttribute('aria-hidden', 'true');
+  let index = 0;
+  text.split(' ').forEach((word, wordIndex) => {
+    if (wordIndex) visual.append(' ');
+    const group = document.createElement('span');
+    group.className = 'title-word';
+    for (const char of word) {
+      const letter = document.createElement('span');
+      letter.className = 'title-char';
+      letter.textContent = char;
+      letter.style.setProperty('--char', index++);
+      group.append(letter);
+    }
+    visual.append(group);
+  });
+  heading.replaceChildren(spoken, visual);
+}
+
+function scramble(eyebrow) {
+  if (!canAnimate() || eyebrow.dataset.scrambled) return;
+  eyebrow.dataset.scrambled = 'true';
+  const label = eyebrow.textContent;
+  const stack = document.createElement('span');
+  stack.className = 'eyebrow-text';
+  const original = document.createElement('span');
+  original.className = 'eyebrow-original';
+  original.textContent = label;
+  const noise = document.createElement('span');
+  noise.className = 'eyebrow-noise';
+  noise.setAttribute('aria-hidden', 'true');
+  stack.append(original, noise);
+  eyebrow.replaceChildren(stack);
+  const glyphs = '!<>-_/[]{}=+*^?#0123456789ABCDEF';
+  const started = performance.now();
+  let lastFrame = -1;
+  function render(now) {
+    const elapsed = now - started;
+    if (elapsed >= 470 || !canAnimate()) {
+      stack.classList.remove('is-scrambling');
+      noise.textContent = '';
       return;
     }
-    const { type, text } = lines[lineIndex];
-    const row = document.createElement('div');
-
-    if (type === 'prompt') {
-      const promptSpan = document.createElement('span');
-      promptSpan.className = 'l-prompt';
-      promptSpan.textContent = '$ ';
-      row.appendChild(promptSpan);
+    const tick = Math.floor(elapsed / 48);
+    if (tick !== lastFrame) {
+      const revealed = Math.floor(label.length * elapsed / 470);
+      noise.textContent = Array.from(label, (char, index) => index < revealed || char === ' ' ? char :
+        glyphs[Math.floor(Math.random() * glyphs.length)]).join('');
+      stack.classList.add('is-scrambling');
+      lastFrame = tick;
     }
-
-    const textSpan = document.createElement('span');
-    textSpan.className = type === 'out' ? 'l-out' : type === 'comment' ? 'l-comment' : '';
-    row.appendChild(textSpan);
-    target.appendChild(row);
-
-    let charIndex = 0;
-    const delay = type === 'comment' ? charDelay * 0.6 : charDelay;
-
-    function typeChar() {
-      if (charIndex < text.length) {
-        textSpan.textContent += text[charIndex];
-        charIndex++;
-        setTimeout(typeChar, delay + Math.random() * 14);
-      } else {
-        lineIndex++;
-        setTimeout(typeLine, lineDelay);
-      }
-    }
-    typeChar();
+    requestAnimationFrame(render);
   }
-
-  setTimeout(typeLine, startDelay);
+  requestAnimationFrame(render);
 }
 
-// ============================================
-// GLITCH BURST helper — brief chromatic flicker,
-// not a continuous effect
-// ============================================
-function glitchBurst(el) {
-  if (!el || el.classList.contains('glitch-active')) return;
-  el.classList.add('glitch-active');
-  setTimeout(() => el.classList.remove('glitch-active'), 550);
-}
-
-// ============================================
-// IDLE FLICKER — loose-bulb ambient effect.
-// Desyncs each element with a random duration/
-// delay so multiple flickering elements never
-// blink in unison.
-// ============================================
-const flickerTargets = [];
-function makeFlicker(el) {
-  if (!el || el.classList.contains('idle-flicker')) return;
-  const dur = (Math.random() * 4 + 6).toFixed(2);   // 6s–10s
-  const delay = (-Math.random() * 10).toFixed(2);    // random negative start offset
-  el.style.animationDuration = dur + 's';
-  el.style.animationDelay = delay + 's';
-  el.classList.add('idle-flicker');
-  flickerTargets.push(el);
-}
-function pauseFlicker() {
-  flickerTargets.forEach(el => {
-    el.style.animationPlayState = 'paused';
-    el.style.opacity = '1';
+function prepareAtmosphere() {
+  const particles = document.querySelector('#particles');
+  for (let index = 0; index < 12; index++) {
+    const particle = document.createElement('span');
+    particle.className = 'particle';
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.setProperty('--size', `${2 + Math.random() * 2}px`);
+    particle.style.setProperty('--flight', `${15 + Math.random() * 13}s`);
+    particle.style.setProperty('--delay', `-${Math.random() * 20}s`);
+    particle.style.setProperty('--drift', `${Math.random() * 50 - 25}px`);
+    particles.append(particle);
+  }
+  document.querySelectorAll('.brand, .terminal-dots').forEach(element => {
+    element.style.setProperty('--flicker-period', `${8 + Math.random() * 7}s`);
+    element.style.setProperty('--flicker-delay', `-${Math.random() * 7}s`);
+    element.classList.add('idle-flicker');
   });
-}
-function resumeFlicker() {
-  flickerTargets.forEach(el => {
-    el.style.opacity = '';
-    el.style.animationPlayState = 'running';
+  hero.classList.add('flicker-in');
+  let delay = 90;
+  document.querySelectorAll('[data-boot] .terminal-value').forEach(line => {
+    const steps = line.textContent.length;
+    const duration = steps * 22;
+    line.style.setProperty('--boot-steps', steps);
+    line.style.setProperty('--boot-delay', `${delay}ms`);
+    line.style.setProperty('--boot-duration', `${duration}ms`);
+    line.classList.add('is-booting');
+    delay += duration + 95;
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  // touch/small-screen devices skip the heaviest effects entirely
-  // (mousemove-driven tilt/parallax/cursor never fire there anyway)
-  const isTouch = matchMedia('(hover: none)').matches || matchMedia('(pointer: coarse)').matches || window.innerWidth <= 780;
+const headingSelector = '.section-heading, .about .editorial-grid > div:first-child, .contact-grid > div:first-child';
+const headings = document.querySelectorAll(headingSelector);
+const revealTargets = `${headingSelector}, .about-copy, .pcb-card, .timeline, .combo-label, .creative-grid article`;
+let revealObserver;
+let atmosphereReady = false;
 
-  const termBody = document.getElementById('term-body');
-  if (termBody) {
-    typeTerminal(termBody, bootLines);
-  }
-
-  // ============================================
-  // AMBIENT PARTICLES — drifting sparks in the bg
-  // skipped on mobile: hidden via CSS anyway, and
-  // costly to generate/animate on low-power devices
-  // ============================================
-  const particleField = document.getElementById('bg-particles');
-  if (particleField && !isTouch) {
-    const COUNT = 22;
-    for (let i = 0; i < COUNT; i++) {
-      const p = document.createElement('span');
-      p.className = 'particle' + (Math.random() < 0.3 ? ' particle--amber' : '');
-      const size = (Math.random() * 2.5 + 1.5).toFixed(1);
-      const dur = (Math.random() * 14 + 12).toFixed(1);
-      const delay = (Math.random() * -26).toFixed(1);
-      const drift = (Math.random() * 80 - 40).toFixed(0);
-      p.style.left = (Math.random() * 100).toFixed(1) + '%';
-      p.style.setProperty('--size', size + 'px');
-      p.style.setProperty('--dur', dur + 's');
-      p.style.setProperty('--delay', delay + 's');
-      p.style.setProperty('--drift', drift + 'px');
-      particleField.appendChild(p);
-    }
-  }
-
-  // ============================================
-  // GLITCH-ENABLE SECTION TITLES
-  // (adds data-text + glitch class programmatically
-  // so the markup elsewhere stays clean)
-  // ============================================
-  document.querySelectorAll('.section-title').forEach(el => {
-    el.setAttribute('data-text', el.textContent.trim());
-    el.classList.add('glitch');
-  });
-
-  // periodic glitch on the ZEUS badge — small, contained, looping
-  const zeusBadge = document.getElementById('zeus-glitch');
-  if (zeusBadge) {
-    setInterval(() => glitchBurst(zeusBadge), 4200);
-  }
-
-  // idle flicker: nav prompt, always on
-  const navBrand = document.querySelector('.nav-brand');
-  if (navBrand) makeFlicker(navBrand);
-
-  // idle flicker: hero name kicks in once its load-in flicker finishes
-  const heroName = document.querySelector('.hero-name');
-  if (heroName) {
-    heroName.addEventListener('animationend', function onLoadFlicker(e) {
-      if (e.animationName === 'flicker-in') {
-        makeFlicker(heroName);
-        heroName.removeEventListener('animationend', onLoadFlicker);
-      }
-    });
-  }
-
-  // ============================================
-  // SCROLL REVEAL
-  // ============================================
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        // glitch-in section titles the moment they arrive
-        if (entry.target.classList.contains('section-title')) {
-          glitchBurst(entry.target);
-          // once the burst settles, let it join the idle flicker pool
-          setTimeout(() => makeFlicker(entry.target), 600);
-        }
-      }
-    });
-  }, { threshold: 0.18, rootMargin: '0px 0px -60px 0px' });
-
-  revealEls.forEach(el => io.observe(el));
-
-  // mode labels glitch as the switch flips into view
-  const modeSwitchEl = document.getElementById('mode-switch');
-  const modeLabels = document.querySelectorAll('.mode-label');
-  if (modeSwitchEl) {
-    const modeIO = new IntersectionObserver((entries) => {
+function setRevealObservation() {
+  if (!('IntersectionObserver' in window)) return;
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          modeLabels.forEach((label, i) => {
-            label.setAttribute('data-text', label.textContent.trim());
-            label.classList.add('glitch');
-            setTimeout(() => glitchBurst(label), 300 + i * 150);
-          });
-          modeIO.disconnect();
+        const element = entry.target;
+        if (element === hero) {
+          hero.classList.toggle('is-offscreen', !entry.isIntersecting);
+          return;
         }
+        const isHeading = element.matches(headingSelector);
+        if (isHeading) {
+          element.classList.toggle('is-departing', entry.boundingClientRect.top < 0 && entry.intersectionRatio < .48);
+        }
+        if (!entry.isIntersecting || element.classList.contains('is-revealed') || !canAnimate()) return;
+        element.classList.add('is-revealed');
+        if (isHeading || element.matches('.about-copy, .creative-grid article')) element.classList.add('is-entering');
+        if (isHeading) glitch(element);
+        if (isHeading) scramble(element.querySelector('.eyebrow'));
+        if (!isHeading) observer.unobserve(element);
       });
-    }, { threshold: 0.5 });
-    modeIO.observe(modeSwitchEl);
+    }, { threshold: [0, .2, .48] });
   }
-
-  // ============================================
-  // NAV SCROLL STATE
-  // ============================================
-  const nav = document.getElementById('nav');
-  const onScroll = () => {
-    if (window.scrollY > 40) nav.classList.add('is-scrolled');
-    else nav.classList.remove('is-scrolled');
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // touch it and it steadies: scrolling pauses the idle flicker,
-  // it starts up again once scrolling stops for a moment
-  let flickerSettleTimer;
-  window.addEventListener('scroll', () => {
-    pauseFlicker();
-    clearTimeout(flickerSettleTimer);
-    flickerSettleTimer = setTimeout(resumeFlicker, 700);
-  }, { passive: true });
-
-  // ============================================
-  // SESSION UPTIME COUNTER (fun detail)
-  // ============================================
-  const uptimeEl = document.getElementById('uptime');
-  const start = Date.now();
-  function pad(n) { return String(n).padStart(2, '0'); }
-  function tick() {
-    const elapsed = Math.floor((Date.now() - start) / 1000);
-    const h = pad(Math.floor(elapsed / 3600));
-    const m = pad(Math.floor((elapsed % 3600) / 60));
-    const s = pad(elapsed % 60);
-    if (uptimeEl) uptimeEl.textContent = `UPTIME ${h}:${m}:${s}`;
-  }
-  setInterval(tick, 1000);
-  tick();
-
-  // ============================================
-  // PAUSE AMBIENT CSS ANIMATIONS WHEN TAB HIDDEN
-  // saves battery/CPU on mobile when backgrounded
-  // ============================================
-  document.addEventListener('visibilitychange', () => {
-    document.body.classList.toggle('tab-hidden', document.hidden);
+  revealObserver.disconnect();
+  if (!fullMotion()) return;
+  revealObserver.observe(hero);
+  document.querySelectorAll(revealTargets).forEach(element => {
+    if (!element.classList.contains('is-revealed') || element.matches(headingSelector)) revealObserver.observe(element);
   });
+}
 
-  // ============================================
-  // FOOTER YEAR
-  // ============================================
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  // ============================================
-  // SCROLL PROGRESS RAIL
-  // ============================================
-  const rail = document.getElementById('scroll-rail-fill');
-  if (rail) {
-    const updateRail = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-      rail.style.width = pct + '%';
-    };
-    window.addEventListener('scroll', updateRail, { passive: true });
-    updateRail();
-  }
-
-  // ============================================
-  // CUSTOM CURSOR
-  // Smooth-follow using rAF interpolation. Grows
-  // and shows a HUD label on interactive elements.
-  // ============================================
-  const cursor = document.getElementById('cursor');
-  const hudText = document.getElementById('cursor-hud-text');
-  if (cursor && !isTouch) {
-    document.body.classList.add('has-custom-cursor');
-    let tx = -100, ty = -100, cx = -100, cy = -100;
-    window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
-    (function loop() {
-      cx += (tx - cx) * 0.22;
-      cy += (ty - cy) * 0.22;
-      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      requestAnimationFrame(loop);
-    })();
-    document.addEventListener('mousedown', () => cursor.classList.add('is-down'));
-    document.addEventListener('mouseup',   () => cursor.classList.remove('is-down'));
-
-    const hoverables = document.querySelectorAll('a, button, [data-magnetic], .pcb-card, .hobby-card, .toggle-track');
-    hoverables.forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursor.classList.add('is-hover');
-        const label = el.dataset.cursor
-          || (el.tagName === 'A' ? 'OPEN' : el.tagName === 'BUTTON' ? 'CLICK' : el.classList.contains('pcb-card') ? 'INSPECT' : 'HOVER');
-        if (hudText) hudText.textContent = label;
-      });
-      el.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'));
+let idleGlitchTimer;
+const visibleSignals = new Map();
+const glitchTargets = [zeusBadge, hero, ...document.querySelectorAll('.create-title, [data-ambient-glitch], .section-heading')];
+if ('IntersectionObserver' in window) {
+  const signalObserver = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.classList.toggle('is-offscreen', !isIntersecting);
+      if (isIntersecting && glitchTargets.includes(target)) visibleSignals.set(target, performance.now() + 3000 + Math.random() * 3500);
+      else visibleSignals.delete(target);
     });
-    window.addEventListener('mouseleave', () => cursor.style.opacity = '0');
-    window.addEventListener('mouseenter', () => cursor.style.opacity = '');
-  }
+    scheduleIdleGlitch();
+  }, { threshold: .18 });
+  new Set([...glitchTargets, ...document.querySelectorAll('.pcb-card, .ticker, .boot-terminal, .timeline')]).forEach(target => signalObserver.observe(target));
+}
 
-  // ============================================
-  // SECTION TITLES — split into chars for stagger
-  // Runs AFTER the earlier glitch attribute pass.
-  // ============================================
-  document.querySelectorAll('.section-title').forEach(title => {
-    const text = title.textContent;
-    title.textContent = '';
-    let i = 0;
-    for (const ch of text) {
-      const span = document.createElement('span');
-      span.className = 'char';
-      span.style.setProperty('--i', i++);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      title.appendChild(span);
+function scheduleIdleGlitch() {
+  clearTimeout(idleGlitchTimer);
+  if (!canAnimate() || !visibleSignals.size) return;
+  const next = Math.min(...visibleSignals.values());
+  idleGlitchTimer = setTimeout(() => {
+    const now = performance.now();
+    const [target] = [...visibleSignals].sort((a, b) => a[1] - b[1])[0] || [];
+    if (target) {
+      if (!target.closest('[hidden]')) glitch(target);
+      visibleSignals.set(target, now + 5500 + Math.random() * 5700);
+      visibleSignals.forEach((due, element) => {
+        if (due < now + 850) visibleSignals.set(element, now + 850 + Math.random() * 900);
+      });
     }
-  });
+    scheduleIdleGlitch();
+  }, Math.max(0, next - performance.now()));
+}
 
-  // ============================================
-  // TEXT SCRAMBLE — cycles random glyphs into place
-  // ============================================
-  const scrambleChars = '!<>-_\\/[]{}—=+*^?#0123456789ABCDEF';
-  function scramble(el, finalText, duration = 900) {
-    const chars = finalText.split('');
-    const start = performance.now();
-    function frame(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const revealed = Math.floor(chars.length * t);
-      let out = '';
-      for (let i = 0; i < chars.length; i++) {
-        if (i < revealed || chars[i] === ' ') out += chars[i];
-        else out += scrambleChars[(Math.random() * scrambleChars.length) | 0];
-      }
-      el.textContent = out;
-      if (t < 1) requestAnimationFrame(frame);
-      else el.textContent = finalText;
-    }
-    requestAnimationFrame(frame);
-  }
-
-  // apply scramble to eyebrows once they enter view (one-shot)
-  const eyebrows = document.querySelectorAll('.eyebrow');
-  const scrambleIO = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const finalText = el.dataset.scrambleText || el.textContent;
-        el.dataset.scrambleText = finalText;
-        scramble(el, finalText, 700);
-        scrambleIO.unobserve(el);
-      }
-    });
-  }, { threshold: 0.6 });
-  eyebrows.forEach(el => scrambleIO.observe(el));
-
-  // ============================================
-  // PROJECT CARDS — 3D tilt + scan beam element
-  // tilt listeners skipped on touch: mousemove never
-  // fires there, so attaching them is dead weight
-  // ============================================
-  document.querySelectorAll('.pcb-card').forEach(card => {
-    const scan = document.createElement('div');
-    scan.className = 'pcb-scan';
-    card.appendChild(scan);
-    if (isTouch) return;
-    card.classList.add('tilt-ready');
-
-    let rafId = 0;
-    const onMove = (e) => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      const rx = (py - 0.5) * -8;
-      const ry = (px - 0.5) *  10;
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-      });
-    };
-    const reset = () => {
-      cancelAnimationFrame(rafId);
-      card.style.transform = '';
-    };
-    card.addEventListener('mousemove', onMove);
-    card.addEventListener('mouseleave', reset);
-  });
-
-  // ============================================
-  // MAGNETIC BUTTONS — pull toward cursor
-  // ============================================
-  if (!isTouch) {
-    document.querySelectorAll('[data-magnetic]').forEach(btn => {
-      const strength = 14;
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const mx = e.clientX - r.left;
-        const my = e.clientY - r.top;
-        const dx = ((mx / r.width) - 0.5) * strength;
-        const dy = ((my / r.height) - 0.5) * strength;
-        btn.style.transform = `translate(${dx}px, ${dy}px)`;
-        btn.style.setProperty('--mx', (mx / r.width * 100) + '%');
-        btn.style.setProperty('--my', (my / r.height * 100) + '%');
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+function applyMotion() {
+  const enabled = motionChoice === 'full' || (motionChoice !== 'calm' && !reduceMotion.matches);
+  root.dataset.motion = enabled ? 'full' : 'calm';
+  motionToggle.setAttribute('aria-pressed', String(enabled));
+  motionIndicator.textContent = enabled ? 'ON' : 'OFF';
+  if (enabled && !atmosphereReady) {
+    atmosphereReady = true;
+    prepareAtmosphere();
+    headings.forEach(section => prepareHeadline(section.querySelector('h2')));
+    document.querySelectorAll('.pcb-card').forEach(card => {
+      const scan = document.createElement('span');
+      scan.className = 'pcb-scan';
+      scan.setAttribute('aria-hidden', 'true');
+      card.append(scan);
     });
   }
-
-  // ============================================
-  // HERO — parallax on mouse move
-  // ============================================
-  const heroCircuit = document.querySelector('.hero-circuit');
-  const heroTitleBlock = document.querySelector('.hero-title-block');
-  const heroSection = document.querySelector('.hero');
-  if (heroSection && !isTouch) {
-    heroSection.addEventListener('mousemove', (e) => {
-      const r = heroSection.getBoundingClientRect();
-      const px = ((e.clientX - r.left) / r.width  - 0.5);
-      const py = ((e.clientY - r.top)  / r.height - 0.5);
-      if (heroCircuit)    heroCircuit.style.transform    = `translate(${px * -22}px, ${py * -18}px)`;
-      if (heroTitleBlock) heroTitleBlock.style.transform = `translate(${px *  8}px, ${py *  6}px)`;
-    });
-    heroSection.addEventListener('mouseleave', () => {
-      if (heroCircuit)    heroCircuit.style.transform = '';
-      if (heroTitleBlock) heroTitleBlock.style.transform = '';
-    });
+  if (!enabled) {
+    clearPointer();
+    pendingWorld?.();
+    clearWorldWipe();
   }
+  setRevealObservation();
+  scheduleIdleGlitch();
+  scheduleProgress();
+}
 
-  // ============================================
-  // MODE SWITCH — manual toggle only
-  // ============================================
-  const modeToggle = document.getElementById('toggle-track');
-  if (modeToggle) {
-    const setMode = (on) => {
-      document.body.classList.toggle('mode-create', on);
-      modeToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-      const zeus = document.getElementById('zeus-glitch');
-      if (zeus) glitchBurst(zeus);
-    };
-    modeToggle.addEventListener('click', () => {
-      setMode(!document.body.classList.contains('mode-create'));
-    });
-  }
+motionToggle.addEventListener('click', () => {
+  motionChoice = fullMotion() ? 'calm' : 'full';
+  saveSetting('zeus-motion', motionChoice);
+  applyMotion();
 });
+motionToggle.hidden = false;
+reduceMotion.addEventListener('change', applyMotion);
+
+let pointerFrame = 0;
+let pendingPointer;
+let cursorX;
+let cursorY;
+let nextX;
+let nextY;
+let cardSurface;
+let buttonSurface;
+let heroBounds;
+
+function selectSurface(surface, element, reset) {
+  if (surface?.element === element) return surface;
+  if (surface) reset(surface.element);
+  return element ? { element, bounds: element.getBoundingClientRect() } : undefined;
+}
+
+function resetCard(card) {
+  card.classList.remove('is-tilted');
+}
+
+function resetButton(button) {
+  button.style.removeProperty('--magnet-x');
+  button.style.removeProperty('--magnet-y');
+}
+
+function resetParallax() {
+  if (!heroBounds) return;
+  heroBounds = undefined;
+  hero.classList.remove('is-probing');
+  hero.style.removeProperty('--probe-charge');
+  [heroCopy, heroTraces].forEach(element => {
+    element.style.removeProperty('--hero-x');
+    element.style.removeProperty('--hero-y');
+  });
+}
+
+function clearSurfaces() {
+  cardSurface = selectSurface(cardSurface, null, resetCard);
+  buttonSurface = selectSurface(buttonSurface, null, resetButton);
+  resetParallax();
+}
+
+function clearPointer() {
+  cancelAnimationFrame(pointerFrame);
+  pointerFrame = 0;
+  pendingPointer = undefined;
+  cursorX = undefined;
+  cursor.classList.remove('is-visible');
+  clearSurfaces();
+}
+
+function relativePointer(bounds) {
+  return {
+    x: Math.max(-.5, Math.min(.5, (nextX - bounds.left) / bounds.width - .5)),
+    y: Math.max(-.5, Math.min(.5, (nextY - bounds.top) / bounds.height - .5))
+  };
+}
+
+function updatePointerTargets(event) {
+  const { clientX, clientY, target } = event;
+  nextX = clientX;
+  nextY = clientY;
+  const interactive = target.closest('a, button, summary, input');
+  const card = interactive ? null : target.closest('.pcb-card');
+  const magnetic = target.closest('[data-magnetic]');
+  const overHero = hero.contains(target);
+
+  cardSurface = selectSurface(cardSurface, card, resetCard);
+  buttonSurface = selectSurface(buttonSurface, magnetic, resetButton);
+  if (overHero && !heroBounds) heroBounds = hero.getBoundingClientRect();
+  if (!overHero) resetParallax();
+  if (cardSurface) {
+    const { x, y } = relativePointer(cardSurface.bounds);
+    card.style.setProperty('--tilt-x', `${-7 * y}deg`);
+    card.style.setProperty('--tilt-y', `${8 * x}deg`);
+    card.classList.add('is-tilted');
+  }
+  if (buttonSurface) {
+    const { x, y } = relativePointer(buttonSurface.bounds);
+    magnetic.style.setProperty('--magnet-x', `${x * 13}px`);
+    magnetic.style.setProperty('--magnet-y', `${y * 10}px`);
+  }
+  if (heroBounds) {
+    const { x, y } = relativePointer(heroBounds);
+    hero.classList.add('is-probing');
+    hero.style.setProperty('--probe-charge', Math.round(-((x + .5) * 66 + (y + .5) * 34)));
+    heroTraces.style.setProperty('--hero-x', `${-24 * x}px`);
+    heroTraces.style.setProperty('--hero-y', `${-19 * y}px`);
+    heroCopy.style.setProperty('--hero-x', `${9 * x}px`);
+    heroCopy.style.setProperty('--hero-y', `${7 * y}px`);
+  }
+  cursor.classList.add('is-visible');
+  cursor.classList.toggle('is-interactive', Boolean(interactive));
+  cursor.classList.toggle('is-left', root.clientWidth - nextX < 105);
+  cursor.classList.toggle('is-above', root.clientHeight - nextY < 40);
+  const label = interactive ? cursorLabels[interactive.tagName] : card ? 'INSPECT' : 'READY';
+  if (cursorHud.textContent !== label) cursorHud.textContent = label;
+}
+
+function renderPointer() {
+  pointerFrame = 0;
+  if (!canAnimate()) return;
+  if (pendingPointer) {
+    updatePointerTargets(pendingPointer);
+    pendingPointer = undefined;
+  }
+  cursorX ??= nextX;
+  cursorY ??= nextY;
+  const settling = Math.abs(nextX - cursorX) + Math.abs(nextY - cursorY) > .65;
+  cursorX = settling ? cursorX + (nextX - cursorX) * .23 : nextX;
+  cursorY = settling ? cursorY + (nextY - cursorY) * .23 : nextY;
+  cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
+  if (settling) pointerFrame = requestAnimationFrame(renderPointer);
+}
+
+document.addEventListener('pointermove', event => {
+  if (!canAnimate() || !finePointer.matches || event.pointerType !== 'mouse') return;
+  pendingPointer = event;
+  if (!pointerFrame) pointerFrame = requestAnimationFrame(renderPointer);
+}, { passive: true });
+root.addEventListener('pointerleave', clearPointer);
+window.addEventListener('blur', clearPointer);
+window.addEventListener('scroll', clearSurfaces, { passive: true });
+window.addEventListener('resize', clearPointer);
+finePointer.addEventListener('change', clearPointer);
+document.addEventListener('visibilitychange', () => {
+  root.toggleAttribute('data-paused', document.hidden);
+  if (document.hidden) clearPointer();
+  updateUptime();
+  scheduleIdleGlitch();
+});
+root.toggleAttribute('data-paused', document.hidden);
+applyMotion();
+route({ initial: true });
+
+const inspections = new WeakMap();
+document.querySelectorAll('.inspection').forEach(details => {
+  const summary = details.querySelector('summary');
+  const body = details.querySelector('.inspection-body');
+  summary.addEventListener('click', event => {
+    if (event.defaultPrevented || !canAnimate() || !body.animate) return;
+    event.preventDefault();
+    const previous = inspections.get(details);
+    const opening = previous ? !previous.opening : !details.open;
+    const from = details.open ? body.getBoundingClientRect().height : 0;
+    previous?.animation.cancel();
+    if (opening) details.open = true;
+    const target = opening ? body.scrollHeight : 0;
+    body.style.overflow = 'hidden';
+    const animation = body.animate([{ height: `${from}px` }, { height: `${target}px` }], {
+      duration: 240, easing: 'cubic-bezier(.2,.75,.3,1)'
+    });
+    inspections.set(details, { animation, opening });
+    if (opening) pulseCircuit();
+    animation.onfinish = () => {
+      details.open = opening;
+      body.style.overflow = '';
+      inspections.delete(details);
+    };
+  });
+});
+
+const commandHistory = [];
+let historyIndex = 0;
+let historyDraft = '';
+const consoleWelcome = 'Type help to see the local commands.';
+const simulatedLogs = [
+  '[Simulated debug log]',
+  '[WARN] HC-SR04: no echo. Again.',
+  '[ERROR] Arduino camera: negotiations unsuccessful.',
+  '[INFO] Coffee dependency resolved.',
+  '[INFO] Agribot: pending agricultural consultant.'
+];
+
+function appendLog(line, echo = false, follow = true) {
+  const row = document.createElement('p');
+  row.textContent = echo ? `$ ${line}` : line;
+  if (echo) row.className = 'console-echo';
+  terminalLog.append(row);
+  if (terminalLog.children.length > 70) terminalLog.firstElementChild.remove();
+  if (follow) terminalLog.scrollTop = terminalLog.scrollHeight;
+}
+
+function visitSection(id) {
+  terminal.open = false;
+  navigate(id);
+  pulseCircuit();
+}
+
+const commands = new Map([
+  ['help', () => ['help / whoami / projects / skills / experience', 'create / engineer / coffee / debug / agribot / camera / clear', 'Up and down recall commands. Escape minimizes this terminal.']],
+  ['whoami', () => ['Hamza Slimani (ZEUS), fourth-year Computer Engineering student at ESPRIT.', 'Embedded Systems & IoT. Debugging since forever.']],
+  ['projects', () => { visitSection('projects'); return ['Loading the bench notes.']; }],
+  ['skills', () => { visitSection('skills'); return ['Stack and specs loaded.']; }],
+  ['experience', () => { visitSection('experience'); return ['Loading career.log. Internship combo still at ×2.']; }],
+  ['create', () => { visitSection('create'); return ['Loading the studio. Watch your step around the wet ink.']; }],
+  ['engineer', () => { visitSection('engineer'); return ['Returning to the bench. Hardware detected. Cooperation pending.']; }],
+  ['coffee', () => ['[Simulated] Coffee.exe running. Dependency resolved.']],
+  ['debug', () => simulatedLogs],
+  ['agribot', () => ['[Simulated] Agribot: archived concept. Pending agricultural consultant.']],
+  ['camera', () => ['[Simulated] Arduino camera: negotiations unsuccessful. AutoCare desktop app still works.']],
+  ['clear', () => { terminalLog.replaceChildren(); return []; }]
+]);
+
+document.querySelector('#console-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const input = commandInput.value.trim();
+  if (!input) return;
+  if (commandHistory.at(-1) !== input) commandHistory.push(input);
+  if (commandHistory.length > 50) commandHistory.shift();
+  historyIndex = commandHistory.length;
+  historyDraft = '';
+  commandInput.value = '';
+  appendLog(input, true);
+  const command = commands.get(input.toLowerCase());
+  const lines = command ? command() : ['Unknown local command. Try help.'];
+  lines.forEach(line => appendLog(line));
+  if (terminal.open) commandInput.focus({ preventScroll: true });
+});
+
+commandInput.addEventListener('keydown', event => {
+  if (!['ArrowUp', 'ArrowDown'].includes(event.key) || !commandHistory.length) return;
+  event.preventDefault();
+  if (historyIndex === commandHistory.length) historyDraft = commandInput.value;
+  historyIndex = Math.max(0, Math.min(commandHistory.length, historyIndex + (event.key === 'ArrowUp' ? -1 : 1)));
+  commandInput.value = historyIndex === commandHistory.length ? historyDraft : commandHistory[historyIndex];
+});
+
+terminal.addEventListener('toggle', () => {
+  if (!terminal.open) return;
+  commandInput.focus();
+  if (!terminalLog.children.length) appendLog(consoleWelcome, false, false);
+  pulseCircuit();
+});
+
+document.addEventListener('keydown', event => {
+  const shortcut = event.ctrlKey && event.code === 'Backquote' && !event.altKey && !event.metaKey;
+  const escape = event.key === 'Escape' && terminal.open && terminal.contains(document.activeElement);
+  if ((!shortcut && !escape) || event.repeat) return;
+  event.preventDefault();
+  if (shortcut && root.dataset.world === 'create') {
+    navigate('terminal');
+    return;
+  }
+  terminal.open = !terminal.open;
+  if (!terminal.open) terminalSummary.focus();
+  else if (shortcut) terminalSummary.scrollIntoView({ block: 'nearest' });
+});
+terminal.hidden = false;
